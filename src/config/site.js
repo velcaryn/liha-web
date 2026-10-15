@@ -52,6 +52,30 @@ export function waOrder(productName) {
 // ── Products ─────────────────────────────────────────────
 export const products = [
   {
+    name: 'Athirasam',
+    slug: 'athirasam',
+    focus: '50% 50%',
+    tamil: 'அதிரசம்',
+    subtitle: 'Traditional Festive Jaggery Sweet',
+    img: '/images/athirasam.webp',
+    badge: { label: 'Diwali Special • Limited Time Deal', className: 'badge-diwali' },
+    desc: 'Tamil Nadu’s revered festive sweet, handcrafted with aged raw rice flour and bubbling pure traditional jaggery syrup. Crispy golden edges with a warm, melt-in-mouth soft caramel center.',
+    tags: ['Pure Jaggery', 'Traditional Aged Dough', 'Crisp & Soft Texture'],
+    grid: 'product-card--wide',
+  },
+  {
+    name: 'Munthiri Kothu',
+    slug: 'munthiri-kothu',
+    focus: '50% 50%',
+    tamil: 'முந்திரி கொத்து',
+    subtitle: 'Kanyakumari Heritage Jaggery Delicacy',
+    img: '/images/munthiri-kothu.webp',
+    badge: { label: 'Diwali Special • Limited Time Deal', className: 'badge-diwali' },
+    desc: 'The celebrated heirloom delicacy of Kanyakumari. Roasted green gram, grated coconut, and dry ginger steeped in molten pure jaggery, shaped into clusters and fried in a crisp shell.',
+    tags: ['Kanyakumari Heirloom', 'Roasted Moong & Coconut', 'Traditional Pure Jaggery'],
+    grid: 'product-card--narrow',
+  },
+  {
     name: 'Karupatti',
     slug: 'karupatti',
     // Framing for the cropped card image, set with the drag tool
@@ -143,6 +167,50 @@ export const copy = {
 // the card blurb from the home page is a thin duplicate and will not.
 // Descriptive and factual only, no medical claims (see HealthBenefits.jsx).
 export const productPages = {
+  "athirasam": {
+    "h1": "Athirasam: Traditional Tamil Festive Jaggery Sweet",
+    "intro": "Athirasam is the quintessential festive sweet of Tamil households, traditionally prepared for Diwali, weddings and harvest celebrations. Unlike commercial sweets loaded with refined white sugar, Liha's Athirasam is handcrafted exclusively with aged raw rice flour, pure traditional unrefined jaggery (நாட்டு வெல்லம்), and fragrant cardamom. The slow cooking of fresh jaggery syrup gives it a rich, golden caramel sweetness and an unmistakably tender texture that melts gently in the mouth.",
+    "sections": [
+      [
+        "How it is made",
+        "Preparing authentic Athirasam is an art of patience and precise timing. Raw rice is washed, soaked briefly, drained and pounded into a fine flour while still holding a whisper of moisture. Meanwhile, pure traditional jaggery is melted over a firewood hearth and strained to remove natural fibers, then boiled to a soft-ball consistency known as uruttu padham. The hot jaggery syrup is folded into the flour with cardamom and a hint of dry ginger, forming a fragrant dough that must rest for several days to ferment and mature. Small rounds are pressed by hand and gently fried in pure oil until golden brown."
+      ],
+      [
+        "What it tastes like",
+        "Rich, multi-layered golden jaggery caramel notes with a warm touch of cardamom. The exterior offers a delicate, crisp bite while the interior remains wonderfully soft, moist and chewy. Because it uses pure unrefined jaggery rather than bleached white sugar, the sweetness is rounded and satisfying rather than cloying."
+      ],
+      [
+        "How to enjoy it",
+        "Athirasam is best enjoyed at room temperature. In Tamil homes, it is the centerpiece of the Diwali morning festive plate, paired with a cup of hot South Indian filter coffee. A gentle warm-up on a dry pan for a few seconds revives the fresh-from-the-kitchen aroma and crisp edge."
+      ],
+      [
+        "Storage",
+        "Store in a clean, airtight container in a cool, dry pantry away from direct moisture. Because pure jaggery contains natural minerals and organic moisture without chemical preservatives, always use dry hands or a clean spoon. It stays fresh and delicious for two to three weeks."
+      ]
+    ]
+  },
+  "munthiri-kothu": {
+    "h1": "Munthiri Kothu: Traditional Kanyakumari Jaggery Delicacy",
+    "intro": "Munthiri Kothu is a legendary heirloom sweet originating from the southern tip of Tamil Nadu, particularly the historic villages of Kanyakumari and Tirunelveli. Though named 'munthiri' (the Tamil word for cashew or cluster), this ancient sweet is traditionally crafted with dry-roasted green gram, freshly grated coconut, dry ginger, and cardamom bound in pure molten traditional jaggery, shaped into grape-like clusters and fried inside a crisp rice batter.",
+    "sections": [
+      [
+        "Kanyakumari heritage and preparation",
+        "In Kanyakumari tradition, no auspicious festival, wedding or homecoming is complete without Munthiri Kothu. Whole green gram (moong) is roasted slowly in earthen or iron pans until deeply fragrant and nutty, then coarsely ground. Freshly grated coconut is roasted golden, blended with ground dry ginger (chukku) and green cardamom. Boiling hot pure jaggery syrup is poured over the roasted mixture, and while still warm, it is swiftly rolled into small marble-sized spheres and clustered together. The clusters are dipped in a light rice and turmeric batter and fried in hot oil to create a crisp protective shell."
+      ],
+      [
+        "What it tastes like",
+        "A delightful contrast of textures. The crunchy outer golden coating gives way to a dense, nutty, aromatic center filled with roasted moong, chewy toasted coconut, and the deep earthy sweetness of pure jaggery. The dry ginger and cardamom provide a lingering warmth that balances the sweetness perfectly."
+      ],
+      [
+        "How to enjoy it",
+        "A beloved teatime companion and festive gift. The finger-friendly clusters make it an ideal sweet to share during Diwali gatherings, family celebrations and seasonal travel. It pairs wonderfully with black tea or spiced coffee."
+      ],
+      [
+        "Storage",
+        "Thanks to the thorough roasting of pulses and coconut and the low moisture of pure jaggery, Munthiri Kothu has a remarkably long shelf life without any chemical preservatives. Keep it in an airtight tin or glass jar in a cool, dry place. It retains its crispness and fresh flavor for up to four weeks."
+      ]
+    ]
+  },
   "karupatti": {
     "h1": "Karupatti: Traditional Palmyra Palm Jaggery from Tamil Nadu",
     "intro": "Karupatti is the solid, dark palm jaggery that Tamil households have sweetened with for generations. Ours is made from nothing but Padaneer, the fresh nectar tapped at dawn from Palmyra palms, reduced slowly over a firewood flame until it sets into dense blocks. No white sugar is blended in, no sulphur or lime is used to lighten the colour, and nothing is added to make it set faster.",

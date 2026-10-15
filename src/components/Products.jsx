@@ -10,14 +10,24 @@ import { products, copy, waOrder, brand, contact } from '../config/site';
 function ProductCard({ p }) {
   const href = `/${p.slug}/`;
   const tap = useTapNavigate(href);
+  const isDiwali = p.badge?.className === 'badge-diwali';
 
   return (
     <div
-      className={`soil-card product-card ${p.grid}`}
+      className={`soil-card product-card ${p.grid} ${isDiwali ? 'product-card--diwali' : ''}`}
       onPointerDown={tap.onPointerDown}
       onPointerUp={tap.onPointerUp}
       onPointerCancel={tap.onPointerCancel}
     >
+      {/* Top Diwali Ribbon above image so photo remains 100% visible and unmasked */}
+      {isDiwali && (
+        <div className="diwali-card-ribbon">
+          <span className="diwali-ribbon-sparkle" aria-hidden="true">✨</span>
+          <span className="diwali-ribbon-text">Diwali Special &bull; Limited Time Deal</span>
+          <span className="diwali-ribbon-lamp" aria-hidden="true">🪔</span>
+        </div>
+      )}
+
       {/* Image and title stay real <a> elements for keyboard, screen
           reader and crawler access. The card is not wrapped in a single
           anchor because it already contains the WhatsApp order link, and
@@ -37,9 +47,11 @@ function ProductCard({ p }) {
           loading="lazy"
           decoding="async"
         />
-        <div className="product-badge-pos">
-          <span className={`badge-pill ${p.badge.className}`}>{p.badge.label}</span>
-        </div>
+        {!isDiwali && (
+          <div className="product-badge-pos">
+            <span className={`badge-pill ${p.badge.className}`}>{p.badge.label}</span>
+          </div>
+        )}
       </a>
 
       <ShareButton
@@ -68,6 +80,13 @@ function ProductCard({ p }) {
             </span>
           ))}
         </div>
+
+        {p.badge.className === 'badge-diwali' && (
+          <div className="product-diwali-fomo">
+            <span className="diwali-fomo-fire" aria-hidden="true">🪔</span>
+            <span>Limited Festive Run &bull; Fresh Daily Batch</span>
+          </div>
+        )}
 
         <a
           href={waOrder(p.name)}

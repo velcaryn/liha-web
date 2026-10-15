@@ -19,6 +19,9 @@ import NotFound from './components/NotFound';
 import ProductPage from './components/ProductPage';
 import RouteLoader from './components/RouteLoader';
 import WhatsAppIcon from './components/WhatsAppIcon';
+import DiwaliBanner from './components/DiwaliBanner';
+import DiwaliShowcase from './components/DiwaliShowcase';
+import DiwaliBlog from './components/DiwaliBlog';
 
 export default function App() {
   const [activePolicy, setActivePolicy] = useState(null);
@@ -32,7 +35,8 @@ export default function App() {
   const normalised = path.replace(/\/+$/, '') || '/';
   const isHome = normalised === '/' || normalised === '/index.html';
   const productSlug = products.find((p) => `/${p.slug}` === normalised)?.slug;
-  const isNotFound = !isHome && !productSlug;
+  const isDiwaliBlog = normalised === '/diwali-sweets-karupatti';
+  const isNotFound = !isHome && !productSlug && !isDiwaliBlog;
 
   // Smooth & deterministic direct hash navigation (e.g. https://lihashop.in/#faq)
   useEffect(() => {
@@ -82,6 +86,16 @@ export default function App() {
     );
   }
 
+  if (isDiwaliBlog) {
+    return (
+      <ErrorBoundary>
+        <DiwaliBlog onOpenPolicy={(key) => setActivePolicy(key)} />
+        <PolicyModal policyKey={activePolicy} onClose={() => setActivePolicy(null)} />
+        <RouteLoader />
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       {/* .app-shell must never carry transform, filter, backdrop-filter,
@@ -90,6 +104,9 @@ export default function App() {
           unpin the mobile dock. Height uses 100dvh (small-viewport aware on
           iOS) with a 100vh fallback for older browsers. */}
       <div className="app-shell" style={{ position: 'relative', background: 'var(--bg-surface)' }}>
+        {/* Top Diwali Announcement Banner with Live Countdown */}
+        <DiwaliBanner />
+
         {/* Top Header: Desktop Full Navbar & Mobile Animated CardNav */}
         <Navbar />
 
@@ -98,6 +115,7 @@ export default function App() {
           <Hero />
           <TrustBadges />
           <StatsStrip />
+          <DiwaliShowcase />
           <Products />
           <CarouselGallery />
           <HealthBenefits />

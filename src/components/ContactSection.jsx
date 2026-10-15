@@ -18,6 +18,8 @@ function InstagramIcon({ size = 18, color = 'currentColor' }) {
 // slug so it stays attached to the right product when the list is derived
 // from config/site.js below, rather than duplicating the whole catalogue.
 const ORDER_BADGES = {
+  athirasam: 'Diwali Special',
+  'munthiri-kothu': 'Kanyakumari Special',
   karupatti: 'Best Seller',
   'panam-karkandu': 'Natural Crystal',
   'chukku-karupatti': 'Herbal Wellness',
@@ -36,6 +38,13 @@ const PRODUCT_OPTIONS = [
     full: `${p.name} (${p.subtitle}) - ${p.tamil}`,
     badge: ORDER_BADGES[p.slug] || '',
   })),
+  {
+    id: 'diwali-combo',
+    label: 'Diwali Festive Sweets Combo',
+    tamil: 'தீபாவளி இனிப்புகள் தொகுப்பு',
+    full: 'Diwali Festive Combo: Athirasam & Munthiri Kothu Handcrafted with Pure Jaggery',
+    badge: 'Limited Festive Deal',
+  },
   {
     id: 'sampler',
     label: 'Assorted Sampler Pack',

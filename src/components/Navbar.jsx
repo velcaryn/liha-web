@@ -26,6 +26,7 @@ const NAV_CARDS = [
     bgColor: "#4b2c20",
     textColor: "#ffffff",
     links: [
+      { label: "Diwali Heritage Story", href: "/diwali-sweets-karupatti/", ariaLabel: "Diwali Heritage" },
       { label: "Nutritional Benefits", href: "#benefits", ariaLabel: "Health & Nutrition" },
       { label: "Artisanal Heritage", href: "#heritage", ariaLabel: "Traditional Process" },
       { label: "Frequently Asked Questions", href: "#faq", ariaLabel: "FAQs" }

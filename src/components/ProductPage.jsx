@@ -6,6 +6,7 @@ import SkeletonImage from './SkeletonImage';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import MobileNav from './MobileNav';
+import DiwaliBanner from './DiwaliBanner';
 
 /**
  * A single product's own page, served at /karupatti/, /panam-karkandu/ and
@@ -150,6 +151,7 @@ export default function ProductPage({ slug, onOpenPolicy }) {
 
   return (
     <>
+      <DiwaliBanner />
       <Navbar />
       <main className="pdp">
         <div className="container">
@@ -196,6 +198,21 @@ export default function ProductPage({ slug, onOpenPolicy }) {
                 <span>Order on WhatsApp</span>
               </a>
               <p className="pdp-order-note">Ships across India. Price confirmed on WhatsApp.</p>
+
+              {product.badge?.className === 'badge-diwali' && (
+                <div className="diwali-urgency-box">
+                  <div className="diwali-urgency-header">
+                    <span className="diwali-flame-icon" aria-hidden="true">🪔</span>
+                    <span className="diwali-urgency-title">Diwali Special &bull; Limited Festive Batch</span>
+                  </div>
+                  <div className="diwali-progress-bar" role="progressbar" aria-valuenow={85} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="diwali-progress-fill" style={{ width: '85%' }}></div>
+                  </div>
+                  <p className="diwali-urgency-note">
+                    <strong>85% pre-ordered</strong> for Diwali week dispatch. Handcrafted in limited daily pans.
+                  </p>
+                </div>
+              )}
 
               <p className="pdp-intro">{product.desc}</p>
 

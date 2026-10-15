@@ -37,7 +37,7 @@ const DIST = 'dist';
 // Every route that must exist as its own crawlable HTML file. Netlify serves
 // index.html for unknown paths, so without these each product URL would ship
 // an empty <div id="root"> exactly like the home page did.
-const ROUTES = ['/', ...
+const ROUTES = ['/', '/diwali-sweets-karupatti', ...
   (() => {
     const cfg = readFileSync('src/config/site.js', 'utf8');
     return [...cfg.matchAll(/slug:\s*'([^']+)'/g)].map((m) => `/${m[1]}`);
