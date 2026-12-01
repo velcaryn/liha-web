@@ -52,30 +52,6 @@ export function waOrder(productName) {
 // ── Products ─────────────────────────────────────────────
 export const products = [
   {
-    name: 'Athirasam',
-    slug: 'athirasam',
-    focus: '50% 50%',
-    tamil: 'அதிரசம்',
-    subtitle: 'Traditional Festive Jaggery Sweet',
-    img: '/images/athirasam.webp',
-    badge: { label: 'Diwali Special • Limited Time Deal', className: 'badge-diwali' },
-    desc: 'Tamil Nadu’s revered festive sweet, handcrafted with aged raw rice flour and bubbling pure traditional jaggery syrup. Crispy golden edges with a warm, melt-in-mouth soft caramel center.',
-    tags: ['Pure Jaggery', 'Traditional Aged Dough', 'Crisp & Soft Texture'],
-    grid: 'product-card--wide',
-  },
-  {
-    name: 'Munthiri Kothu',
-    slug: 'munthiri-kothu',
-    focus: '50% 50%',
-    tamil: 'முந்திரி கொத்து',
-    subtitle: 'Kanyakumari Heritage Jaggery Delicacy',
-    img: '/images/munthiri-kothu.webp',
-    badge: { label: 'Diwali Special • Limited Time Deal', className: 'badge-diwali' },
-    desc: 'The celebrated heirloom delicacy of Kanyakumari. Roasted green gram, grated coconut, and dry ginger steeped in molten pure jaggery, shaped into clusters and fried in a crisp shell.',
-    tags: ['Kanyakumari Heirloom', 'Roasted Moong & Coconut', 'Traditional Pure Jaggery'],
-    grid: 'product-card--narrow',
-  },
-  {
     name: 'Karupatti',
     slug: 'karupatti',
     // Framing for the cropped card image, set with the drag tool
@@ -88,6 +64,7 @@ export const products = [
     desc: 'Rich, dark brown solid blocks of traditional Indian palm sugar. Purely unrefined, free from sulfur and bleaching chemicals.',
     tags: ['Unrefined', 'Naturally Low Glycemic', 'Deep Caramel Taste'],
     grid: 'product-card--wide',
+    category: 'core',
   },
   {
     name: 'Panam Karkandu',
@@ -102,6 +79,7 @@ export const products = [
     desc: 'Translucent, crystalline palm sugar naturally formed through slow evaporation. Celebrated in Siddha wellness.',
     tags: ['Slow Crystallised', 'Traditional Coolant', 'Mineral-Rich Sweetener'],
     grid: 'product-card--narrow',
+    category: 'core',
   },
   {
     name: 'Chukku Karupatti',
@@ -111,10 +89,12 @@ export const products = [
     tamil: 'சுக்கு கருப்பட்டி',
     subtitle: 'Dry Ginger Palm Jaggery',
     img: '/images/chukku-karupatti.webp',
-    badge: { label: 'Healthy Remedy', className: 'badge-green' },
-    desc: 'Bite-sized cubes of palm jaggery infused with the warming goodness of dry ginger and black pepper. A traditional winter preparation in Tamil homes.',
+    badge: { label: 'Winter Wellness', className: 'badge-green' },
+    desc: 'Bite-sized cubes of palm jaggery infused with warming dry ginger and black pepper. Essential for cozy winter Chukku Karupatti coffee.',
     tags: ['Dry Ginger & Pepper', 'Warming Spice Blend', 'Winter Favourite'],
     grid: 'product-card--narrow',
+    category: 'core',
+    recipeBlog: '/chukku-karupatti-coffee/',
   },
   {
     name: 'Vattu Karupatti',
@@ -129,6 +109,7 @@ export const products = [
     desc: 'An exquisite artisanal delicacy crafted exclusively from the limited Padaneer tapped from Male Palm trees (ஆண் பனை). This unique nectar gives Vattu Karupatti its distinctive lighter golden shade and refined sweetness.',
     tags: ['Tapped from Male Palms', 'Distinctive Light Shade', 'Seasonal Batch'],
     grid: 'product-card--wide',
+    category: 'core',
   },
   {
     name: 'Panam Kilangu Maavu',
@@ -142,6 +123,33 @@ export const products = [
     desc: 'Fine flour milled from sun-dried Palmyra palm sprouts, a traditional Tamil staple valued for its fibre and gentle, grounding nature.',
     tags: ['Sun-Dried & Milled', 'Naturally Gluten-Free', 'Traditional Porridge Flour'],
     grid: 'product-card--full',
+    category: 'core',
+  },
+  {
+    name: 'Athirasam',
+    slug: 'athirasam',
+    focus: '50% 50%',
+    tamil: 'அதிரசம்',
+    subtitle: 'Traditional Festive Jaggery Sweet',
+    img: '/images/athirasam.webp',
+    badge: { label: 'Festive & Heritage Special', className: 'badge-diwali' },
+    desc: 'Tamil Nadu’s cherished heirloom sweet, handcrafted with aged raw rice flour and bubbling pure traditional jaggery syrup. Crispy golden edges with a warm caramel center, ideal for Christmas gatherings and New Year 2027 gifting.',
+    tags: ['Pure Jaggery', 'Traditional Aged Dough', 'Crisp & Soft Texture'],
+    grid: 'product-card--festive',
+    category: 'festive',
+  },
+  {
+    name: 'Munthiri Kothu',
+    slug: 'munthiri-kothu',
+    focus: '50% 50%',
+    tamil: 'முந்திரி கொத்து',
+    subtitle: 'Kanyakumari Heritage Jaggery Delicacy',
+    img: '/images/munthiri-kothu.webp',
+    badge: { label: 'Kanyakumari Festive Special', className: 'badge-diwali' },
+    desc: 'The celebrated heirloom delicacy of Kanyakumari. Roasted green gram, grated coconut, and dry ginger steeped in molten pure jaggery, shaped into clusters and fried in a crisp shell for year-end celebrations.',
+    tags: ['Kanyakumari Heirloom', 'Roasted Moong & Coconut', 'Traditional Pure Jaggery'],
+    grid: 'product-card--festive',
+    category: 'festive',
   },
 ];
 
@@ -159,6 +167,11 @@ export const copy = {
   productsTitle: 'Our Pure Palm Offerings',
   productsSubtitle:
     'Harvested sustainably and crafted using time-tested methods to preserve vital nutrients and unmatched rich flavor.',
+  festiveEyebrow: 'Christmas & New Year 2027 Gifting',
+  festiveTitle: 'Festive & Heritage Sweets',
+  festiveTamil: 'பண்டிகை & பாரம்பரிய இனிப்புகள்',
+  festiveSubtitle:
+    'Heirloom Tamil festive delicacies made fresh with 100% pure traditional jaggery (never refined white sugar) to celebrate December evenings, Christmas tables, and welcoming 2027.',
 };
 
 
@@ -169,7 +182,7 @@ export const copy = {
 export const productPages = {
   "athirasam": {
     "h1": "Athirasam: Traditional Tamil Festive Jaggery Sweet",
-    "intro": "Athirasam is the quintessential festive sweet of Tamil households, traditionally prepared for Diwali, weddings and harvest celebrations. Unlike commercial sweets loaded with refined white sugar, Liha's Athirasam is handcrafted exclusively with aged raw rice flour, pure traditional unrefined jaggery (நாட்டு வெல்லம்), and fragrant cardamom. The slow cooking of fresh jaggery syrup gives it a rich, golden caramel sweetness and an unmistakably tender texture that melts gently in the mouth.",
+    "intro": "Athirasam is the quintessential festive sweet of Tamil households, traditionally prepared for family gatherings, Christmas tables, harvest celebrations and welcoming the new year. Unlike commercial sweets loaded with refined white sugar, Liha's Athirasam is handcrafted exclusively with aged raw rice flour, pure traditional unrefined jaggery (நாட்டு வெல்லம்), and fragrant cardamom. The slow cooking of fresh jaggery syrup gives it a rich, golden caramel sweetness and an unmistakably tender texture that melts gently in the mouth.",
     "sections": [
       [
         "How it is made",
@@ -181,7 +194,7 @@ export const productPages = {
       ],
       [
         "How to enjoy it",
-        "Athirasam is best enjoyed at room temperature. In Tamil homes, it is the centerpiece of the Diwali morning festive plate, paired with a cup of hot South Indian filter coffee. A gentle warm-up on a dry pan for a few seconds revives the fresh-from-the-kitchen aroma and crisp edge."
+        "Athirasam is best enjoyed at room temperature. In Tamil homes, it takes pride of place on festive sweet platters alongside warm South Indian filter coffee or winter Chukku Karupatti Kaapi. A gentle warm-up on a dry pan for a few seconds revives the fresh-from-the-kitchen aroma and crisp edge."
       ],
       [
         "Storage",
@@ -191,19 +204,19 @@ export const productPages = {
   },
   "munthiri-kothu": {
     "h1": "Munthiri Kothu: Traditional Kanyakumari Jaggery Delicacy",
-    "intro": "Munthiri Kothu is a legendary heirloom sweet originating from the southern tip of Tamil Nadu, particularly the historic villages of Kanyakumari and Tirunelveli. Though named 'munthiri' (the Tamil word for cashew or cluster), this ancient sweet is traditionally crafted with dry-roasted green gram, freshly grated coconut, dry ginger, and cardamom bound in pure molten traditional jaggery, shaped into grape-like clusters and fried inside a crisp rice batter.",
+    "intro": "Munthiri Kothu is a legendary heirloom sweet originating from the southern tip of Tamil Nadu, particularly the historic villages of Kanyakumari and Tirunelveli. Though named 'munthiri' (the Tamil word for cluster or cashew), this ancient sweet is traditionally crafted with dry-roasted green gram, freshly grated coconut, dry ginger, and cardamom bound in pure molten traditional jaggery, shaped into grape-like clusters and fried inside a crisp rice batter.",
     "sections": [
       [
         "Kanyakumari heritage and preparation",
-        "In Kanyakumari tradition, no auspicious festival, wedding or homecoming is complete without Munthiri Kothu. Whole green gram (moong) is roasted slowly in earthen or iron pans until deeply fragrant and nutty, then coarsely ground. Freshly grated coconut is roasted golden, blended with ground dry ginger (chukku) and green cardamom. Boiling hot pure jaggery syrup is poured over the roasted mixture, and while still warm, it is swiftly rolled into small marble-sized spheres and clustered together. The clusters are dipped in a light rice and turmeric batter and fried in hot oil to create a crisp protective shell."
+        "In Kanyakumari tradition, no auspicious festival, Christmas gathering, wedding or year-end homecoming is complete without Munthiri Kothu. Whole green gram (moong) is roasted slowly in earthen or iron pans until deeply fragrant and nutty, then coarsely ground. Freshly grated coconut is roasted golden, blended with ground dry ginger (chukku) and green cardamom. Boiling hot pure jaggery syrup is poured over the roasted mixture, and while still warm, it is swiftly rolled into small marble-sized spheres and clustered together. The clusters are dipped in a light rice and turmeric batter and fried in hot oil to create a crisp protective shell."
       ],
       [
         "What it tastes like",
-        "A delightful contrast of textures. The crunchy outer golden coating gives way to a dense, nutty, aromatic center filled with roasted moong, chewy toasted coconut, and the deep earthy sweetness of pure jaggery. The dry ginger and cardamom provide a lingering warmth that balances the sweetness perfectly."
+        "A delightful contrast of textures. The crunchy outer golden coating gives way to a dense, nutty, aromatic center filled with roasted moong, chewy toasted coconut, and the deep earthy sweetness of pure jaggery. The dry ginger and cardamom provide a lingering warmth that balances the sweetness perfectly on cool December evenings."
       ],
       [
         "How to enjoy it",
-        "A beloved teatime companion and festive gift. The finger-friendly clusters make it an ideal sweet to share during Diwali gatherings, family celebrations and seasonal travel. It pairs wonderfully with black tea or spiced coffee."
+        "A beloved teatime companion and year-end festive gift. The finger-friendly clusters make it an ideal sweet to share during Christmas family visits, New Year celebrations and winter travel. It pairs wonderfully with black tea or spiced coffee."
       ],
       [
         "Storage",

@@ -22,14 +22,15 @@ const NAV_CARDS = [
     links: PRODUCT_LINKS
   },
   {
-    label: "Heritage & Health",
+    label: "Stories, Sweets & Health",
     bgColor: "#4b2c20",
     textColor: "#ffffff",
     links: [
-      { label: "Diwali Heritage Story", href: "/diwali-sweets-karupatti/", ariaLabel: "Diwali Heritage" },
-      { label: "Nutritional Benefits", href: "#benefits", ariaLabel: "Health & Nutrition" },
-      { label: "Artisanal Heritage", href: "#heritage", ariaLabel: "Traditional Process" },
-      { label: "Frequently Asked Questions", href: "#faq", ariaLabel: "FAQs" }
+      { label: "Winter Chukku Coffee Recipe", href: "/chukku-karupatti-coffee/", ariaLabel: "Cozy Chukku Karupatti Coffee Recipe" },
+      { label: "Festive & Heritage Sweets", href: "/#festive-sweets", ariaLabel: "Festive Sweets Section" },
+      { label: "Heritage Sweets Story", href: "/diwali-sweets-karupatti/", ariaLabel: "Tamil Heritage Sweets Story" },
+      { label: "Nutritional Benefits", href: "/#benefits", ariaLabel: "Health & Nutrition" },
+      { label: "Frequently Asked Questions", href: "/#faq", ariaLabel: "FAQs" }
     ]
   },
   {
@@ -206,9 +207,10 @@ export default function Navbar() {
         </a>
 
         <div className="desktop-nav-links">
-          <a href={sec('#products')}>Our Products</a>
-          <a href={sec('#benefits')}>Health Benefits</a>
-          <a href={sec('#heritage')}>Our Heritage</a>
+          <a href={sec('#products')}>Products</a>
+          <a href={sec('#festive-sweets')}>Festive Sweets</a>
+          <a href="/chukku-karupatti-coffee/">Winter Blog</a>
+          <a href={sec('#benefits')}>Benefits</a>
           <a href={sec('#faq')}>FAQs</a>
           <a href={sec('#contact')}>Order</a>
         </div>

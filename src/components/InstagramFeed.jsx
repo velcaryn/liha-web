@@ -1,5 +1,5 @@
 import { contact } from '../config/site';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ExternalLink, Heart, MessageCircle } from 'lucide-react';
 
 function InstagramIcon({ size = 18, color = 'currentColor' }) {
@@ -41,34 +41,19 @@ const INSTA_STOCK_POSTS = [
   },
   {
     src: '/images/instagram/insta-4-diwali-sweets.webp',
-    alt: 'Handcrafted Diwali festive sweets Athirasam and Munthiri Kothu with festive Diya lamps',
-    caption: 'Diwali festive preparation: pure jaggery Athirasam and Kanyakumari Munthiri Kothu 🪔✨',
+    alt: 'Handcrafted Tamil festive sweets Athirasam and Munthiri Kothu served for year-end celebrations',
+    caption: 'Year-End Festive Sweets: pure traditional jaggery Athirasam & Kanyakumari Munthiri Kothu ✨🎁',
     likes: '740',
     comments: '56',
   },
 ];
 
 export default function InstagramFeed() {
-  // Try loading the live Instagram embed first; if it fails or times out,
-  // fall back to the authentic farm & kitchen photo grid.
-  const [mode, setMode] = useState('live');
+  // Default to the curated farm & kitchen gallery so Instagram visitors never
+  // hit a blank logged-out cross-origin embed box. Visitors can still load
+  // the live profile iframe on tap if their browser allows it.
+  const [mode, setMode] = useState('grid');
   const [embedFailed, setEmbedFailed] = useState(false);
-
-  useEffect(() => {
-    // If the embed cannot render or gets blocked by adblockers/network,
-    // gracefully fall back to the photo grid after 6.5s.
-    if (mode === 'live') {
-      const fallbackTimer = setTimeout(() => {
-        // Fallback check
-        const iframe = document.querySelector('.ig-iframe');
-        if (!iframe) {
-          setMode('grid');
-          setEmbedFailed(true);
-        }
-      }, 6500);
-      return () => clearTimeout(fallbackTimer);
-    }
-  }, [mode]);
 
   const handleIframeError = () => {
     setEmbedFailed(true);

@@ -34,11 +34,13 @@ export default function Footer({ onOpenPolicy }) {
             <div className="footer-links-col">
               <h4 className="footer-section-title">Navigation</h4>
               <nav className="footer-nav-list" aria-label="Footer Navigation">
-                <a href="#products">Our Products</a>
-                <a href="#benefits">Health Benefits</a>
-                <a href="#heritage">Artisanal Process</a>
-                <a href="#faq">FAQs</a>
-                <a href="#contact">Order & Enquiries</a>
+                <a href="/#products">Pure Palm Offerings</a>
+                <a href="/#festive-sweets">Festive &amp; Heritage Sweets</a>
+                <a href="/chukku-karupatti-coffee/">Winter Chukku Coffee Blog</a>
+                <a href="/#benefits">Health Benefits</a>
+                <a href="/#heritage">Artisanal Process</a>
+                <a href="/#faq">FAQs</a>
+                <a href="/#contact">Order &amp; Enquiries</a>
               </nav>
             </div>
 
@@ -86,6 +88,28 @@ export default function Footer({ onOpenPolicy }) {
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} Liha's Karupatti. All rights reserved.</span>
           <span>Handcrafted with pride in Tamil Nadu, India.</span>
+        </div>
+
+        {/* Agency Attribution */}
+        <div className="footer-credit-bar">
+          <a
+            href="https://velbiz.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-credit-link"
+          >
+            <span className="footer-credit-text">Website built and managed with ❤️ by</span>
+            <span className="footer-credit-brand">
+              <img
+                src="/images/velbiz-mark.svg"
+                alt="VelBiz Digital"
+                className="footer-credit-logo"
+                width="20"
+                height="15"
+              />
+              <span>VelBiz Digital</span>
+            </span>
+          </a>
         </div>
       </div>
 
@@ -236,6 +260,59 @@ export default function Footer({ onOpenPolicy }) {
           color: var(--on-primary-container);
           opacity: 0.8;
           line-height: 1.4;
+        }
+
+        /* VelBiz Digital Credit Bar */
+        .footer-credit-bar {
+          margin-top: 0.9rem;
+          padding-top: 0.9rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          display: flex;
+          justify-content: center;
+        }
+        .footer-credit-link {
+          display: inline-flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: 0.35rem 0.45rem;
+          min-height: 40px;
+          padding: 0.35rem 0.75rem 0.35rem 0.65rem;
+          border-radius: var(--radius-full);
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          color: var(--on-primary-container);
+          text-decoration: none;
+          font-size: 0.75rem;
+          line-height: 1.35;
+          transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+          touch-action: manipulation;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .footer-credit-link:active {
+          background: rgba(255, 255, 255, 0.14);
+          color: var(--on-primary);
+        }
+        .footer-credit-brand {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          color: var(--on-primary);
+          font-weight: 700;
+          letter-spacing: 0.01em;
+        }
+        .footer-credit-logo {
+          width: 20px;
+          height: 15px;
+          display: block;
+          flex-shrink: 0;
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .footer-credit-link:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: var(--on-primary);
+          }
         }
 
         /* Tablet & Desktop Layout */

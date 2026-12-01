@@ -199,18 +199,36 @@ export default function ProductPage({ slug, onOpenPolicy }) {
               </a>
               <p className="pdp-order-note">Ships across India. Price confirmed on WhatsApp.</p>
 
-              {product.badge?.className === 'badge-diwali' && (
+              {product.category === 'festive' && (
                 <div className="diwali-urgency-box">
                   <div className="diwali-urgency-header">
-                    <span className="diwali-flame-icon" aria-hidden="true">🪔</span>
-                    <span className="diwali-urgency-title">Diwali Special &bull; Limited Festive Batch</span>
+                    <span className="diwali-flame-icon" aria-hidden="true">🎄</span>
+                    <span className="diwali-urgency-title">Festive &amp; Heritage Special &bull; Year-End Batch</span>
                   </div>
-                  <div className="diwali-progress-bar" role="progressbar" aria-valuenow={85} aria-valuemin={0} aria-valuemax={100}>
-                    <div className="diwali-progress-fill" style={{ width: '85%' }}></div>
+                  <div className="diwali-progress-bar glowing-progress" role="progressbar" aria-valuenow={78} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="diwali-progress-fill" style={{ width: '78%' }}>
+                      <span className="progress-shimmer" aria-hidden="true"></span>
+                      <span className="progress-sparkle" aria-hidden="true">✨</span>
+                    </div>
                   </div>
                   <p className="diwali-urgency-note">
-                    <strong>85% pre-ordered</strong> for Diwali week dispatch. Handcrafted in limited daily pans.
+                    <strong>Fresh December batch shipping now</strong> for Christmas gatherings &amp; New Year 2027 gifting. Crafted with pure traditional jaggery.
                   </p>
+                </div>
+              )}
+
+              {product.recipeBlog && (
+                <div className="diwali-urgency-box">
+                  <div className="diwali-urgency-header">
+                    <span className="diwali-flame-icon" aria-hidden="true">☕</span>
+                    <span className="diwali-urgency-title">Cozy December Ritual</span>
+                  </div>
+                  <p className="diwali-urgency-note" style={{ marginBottom: '0.5rem' }}>
+                    Want to brew steaming winter dry-ginger Karupatti coffee at home in 8 minutes?
+                  </p>
+                  <a href={product.recipeBlog} className="product-learn-more" style={{ textAlign: 'left', marginTop: 0 }}>
+                    Read the Cozy Chukku Karupatti Coffee Recipe &rsaquo;
+                  </a>
                 </div>
               )}
 

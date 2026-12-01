@@ -22,14 +22,15 @@ const DEFAULT_ITEMS = [
     links: PRODUCT_LINKS
   },
   {
-    label: "Heritage & Health",
+    label: "Stories, Sweets & Health",
     bgColor: "#4b2c20",
     textColor: "#ffffff",
     links: [
-      { label: "Diwali Heritage Story", href: "/diwali-sweets-karupatti/", ariaLabel: "Diwali Heritage" },
-      { label: "Nutritional Benefits", href: "#benefits", ariaLabel: "Health & Nutrition" },
-      { label: "Artisanal Heritage", href: "#heritage", ariaLabel: "Traditional Process" },
-      { label: "Frequently Asked Questions", href: "#faq", ariaLabel: "FAQs" }
+      { label: "Winter Chukku Coffee Recipe", href: "/chukku-karupatti-coffee/", ariaLabel: "Cozy Chukku Karupatti Coffee Recipe" },
+      { label: "Festive & Heritage Sweets", href: "/#festive-sweets", ariaLabel: "Festive Sweets Section" },
+      { label: "Heritage Sweets Story", href: "/diwali-sweets-karupatti/", ariaLabel: "Tamil Heritage Sweets Story" },
+      { label: "Nutritional Benefits", href: "/#benefits", ariaLabel: "Health & Nutrition" },
+      { label: "Frequently Asked Questions", href: "/#faq", ariaLabel: "FAQs" }
     ]
   },
   {

@@ -72,6 +72,25 @@ const cfg = readFileSync('src/config/site.js', 'utf8');
 const productBlocks = [...cfg.matchAll(/\{\s*name:\s*'([^']+)',\s*slug:\s*'([^']+)',[\s\S]*?tamil:\s*'([^']+)',\s*subtitle:\s*'([^']+)',\s*img:\s*'([^']+)'/g)];
 const products = productBlocks.map(([, name, slug, tamil, subtitle, img]) => ({ name, slug, tamil, subtitle, img }));
 
+const editorialCards = [
+  {
+    name: 'Cozy Chukku Karupatti Coffee',
+    slug: 'chukku-karupatti-coffee',
+    tamil: 'சுக்கு கருப்பட்டி காபி',
+    subtitle: 'Winter Immunity Recipe & Classical Tamil Wisdom',
+    img: '/images/chukku-karupatti-coffee.webp',
+  },
+  {
+    name: 'Festive & Heritage Sweets',
+    slug: 'diwali-sweets-karupatti',
+    tamil: 'பாரம்பரிய இனிப்புகள்',
+    subtitle: 'Athirasam & Kanyakumari Munthiri Kothu with Pure Jaggery',
+    img: '/images/diwali-collage.webp',
+  },
+];
+
+const allCards = [...products, ...editorialCards];
+
 if (products.length === 0) {
   console.error('FAIL: could not parse any products out of src/config/site.js.');
   process.exit(1);
@@ -101,7 +120,7 @@ const server = createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
   const match = urlPath.match(/^\/__og\/([a-z0-9-]+)$/);
   if (match) {
-    const p = products.find((x) => x.slug === match[1]);
+    const p = allCards.find((x) => x.slug === match[1]);
     if (!p) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'Content-Type': 'text/html' });
     res.end(cardHTML(p));
@@ -251,7 +270,7 @@ const cdp = async (method, params, ws, state) =>
   }, ws, state);
 
   const results = [];
-  for (const p of products) {
+  for (const p of allCards) {
     await cdp('Page.navigate', { url: `http://127.0.0.1:${PORT}/__og/${p.slug}` }, ws, state);
     await sleep(300);
     // Wait for the bundled Tamil font specifically, not just "fonts.ready"

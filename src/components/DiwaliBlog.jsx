@@ -10,9 +10,9 @@ import DiwaliBanner from './DiwaliBanner';
 
 export default function DiwaliBlog({ onOpenPolicy }) {
   const url = `${brand.domain}/diwali-sweets-karupatti/`;
-  const title = "The Pure Karupatti Diwali: Authentic Tamil Sweets & Kanyakumari Heritage";
-  const description = "Discover the true taste of Tamil Diwali celebrations with pure Palmyra palm jaggery. Learn the timeless art of Athirasam and Kanyakumari's heirloom Munthiri Kothu.";
-  const ogImage = `${brand.domain}/images/diwali-collage.webp`;
+  const title = "Traditional Tamil Festive Sweets: Heritage Athirasam & Kanyakumari Munthiri Kothu";
+  const description = "Discover the heirloom art of Tamil festive sweets crafted with pure traditional jaggery. Handcrafted Athirasam and Kanyakumari Munthiri Kothu with zero white sugar.";
+  const ogImage = `${brand.domain}/images/og/diwali-sweets-karupatti.jpg?v=${__BUILD_ID__}`;
 
   useEffect(() => {
     document.title = `${title} | ${brand.name}`;
@@ -93,7 +93,7 @@ export default function DiwaliBlog({ onOpenPolicy }) {
     document.head.appendChild(script);
   }, [url, title, description, ogImage]);
 
-  const festiveOrderMsg = `Hi ${brand.name} team, I read your Diwali heritage story and would like to order the Diwali Special Sweets!`;
+  const festiveOrderMsg = `Hi ${brand.name} team, I read your heritage sweets story and would like to order Athirasam & Munthiri Kothu!`;
 
   return (
     <>
@@ -105,22 +105,22 @@ export default function DiwaliBlog({ onOpenPolicy }) {
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/#heritage">Stories</a>
+            <a href="/#festive-sweets">Festive Sweets</a>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Diwali Heritage Sweets</span>
+            <span aria-current="page">Tamil Heritage Sweets</span>
           </nav>
 
           {/* Article Header */}
           <header className="blog-header">
             <div className="blog-header-meta">
-              <span className="badge-pill badge-diwali">Diwali Heritage Feature</span>
+              <span className="badge-pill badge-diwali">Festive &amp; Heritage Story</span>
               <span className="blog-read-time">5 min read</span>
             </div>
             <h1 className="blog-title">
-              The Pure Karupatti Diwali: Authentic Tamil Sweets, Kanyakumari Heritage, and the Return of Real Palm Jaggery
+              Traditional Tamil Festive Sweets: Handcrafted Athirasam, Kanyakumari Heritage &amp; Pure Unrefined Jaggery
             </h1>
             <p className="blog-lead">
-              Long before industrial white sugar and artificial food colours took over festival kitchens, Tamil Diwali mornings smelled of roasting pulses, dry ginger, and dark palm nectar bubbling in wide iron pans.
+              Long before industrial white sugar and artificial food colours took over festival kitchens, Tamil festive mornings smelled of roasting pulses, dry ginger, and molten traditional jaggery bubbling in wide iron pans.
             </p>
           </header>
 
@@ -128,7 +128,7 @@ export default function DiwaliBlog({ onOpenPolicy }) {
           <div className="blog-hero-media">
             <SkeletonImage
               src="/images/diwali-collage.webp"
-              alt="Artisanal Diwali sweets handcrafted with pure Karupatti palm jaggery"
+              alt="Artisanal Tamil festive sweets platter with Athirasam and Munthiri Kothu"
               width={1024}
               height={1024}
               className="blog-hero-img"
@@ -138,7 +138,7 @@ export default function DiwaliBlog({ onOpenPolicy }) {
             <ShareButton
               url={url}
               title={title}
-              tamil="பாரம்பரிய தீபாவளி"
+              tamil="பாரம்பரிய இனிப்புகள்"
               text={description}
               phoneDisplay={contact.phoneDisplay}
             />
@@ -211,11 +211,11 @@ export default function DiwaliBlog({ onOpenPolicy }) {
             {/* Interactive WhatsApp Order Callout */}
             <div className="blog-order-card soil-card">
               <div className="blog-order-header">
-                <span className="blog-order-lamp" aria-hidden="true">🪔</span>
+                <span className="blog-order-lamp" aria-hidden="true">🎁</span>
                 <div>
-                  <h3 className="blog-order-title">Order Your Diwali Specials Before Batches Close</h3>
+                  <h3 className="blog-order-title">Order Fresh Heritage Sweets for December &amp; New Year 2027</h3>
                   <p className="blog-order-sub">
-                    Fresh kitchen batches prepared daily in limited pans. Packed hygienically and shipped directly to your doorstep across India.
+                    Fresh kitchen batches prepared in limited pans with pure traditional jaggery. Packed hygienically and shipped directly to your doorstep across India.
                   </p>
                 </div>
               </div>
@@ -228,10 +228,13 @@ export default function DiwaliBlog({ onOpenPolicy }) {
                   className="btn btn-whatsapp"
                 >
                   <WhatsAppIcon size={19} color="#ffffff" />
-                  <span>Order Diwali Sweets on WhatsApp</span>
+                  <span>Order Festive Sweets on WhatsApp</span>
                 </a>
-                <a href="/#products" className="btn btn-secondary">
-                  Explore Full Collection &rsaquo;
+                <a href="/#festive-sweets" className="btn btn-secondary">
+                  View Festive Sweets &rsaquo;
+                </a>
+                <a href="/chukku-karupatti-coffee/" className="diwali-story-link">
+                  ☕ Read: Cozy Winter Chukku Coffee Recipe &rsaquo;
                 </a>
               </div>
             </div>

@@ -20,23 +20,23 @@ import ProductPage from './components/ProductPage';
 import RouteLoader from './components/RouteLoader';
 import WhatsAppIcon from './components/WhatsAppIcon';
 import DiwaliBanner from './components/DiwaliBanner';
-import DiwaliShowcase from './components/DiwaliShowcase';
+import FestiveSweets from './components/FestiveSweets';
 import DiwaliBlog from './components/DiwaliBlog';
+import ChukkuCoffeeBlog from './components/ChukkuCoffeeBlog';
 
 export default function App() {
   const [activePolicy, setActivePolicy] = useState(null);
 
-  // Route from the pathname. Deliberately not react-router: there are five
-  // static routes and no nested or dynamic segments, so a lookup is enough
-  // and it keeps the bundle small. Netlify serves index.html for every path
-  // (see the SPA redirect in netlify.toml) and the prerender step bakes each
-  // route to its own HTML file.
+  // Route from the pathname. Deliberately not react-router: there are static
+  // routes and no nested or dynamic segments, so a lookup is enough and
+  // keeps the bundle small. Netlify serves prerendered HTML files per route.
   const path = typeof window === 'undefined' ? '/' : window.location.pathname;
   const normalised = path.replace(/\/+$/, '') || '/';
   const isHome = normalised === '/' || normalised === '/index.html';
   const productSlug = products.find((p) => `/${p.slug}` === normalised)?.slug;
   const isDiwaliBlog = normalised === '/diwali-sweets-karupatti';
-  const isNotFound = !isHome && !productSlug && !isDiwaliBlog;
+  const isCoffeeBlog = normalised === '/chukku-karupatti-coffee';
+  const isNotFound = !isHome && !productSlug && !isDiwaliBlog && !isCoffeeBlog;
 
   // Smooth & deterministic direct hash navigation (e.g. https://lihashop.in/#faq)
   useEffect(() => {
@@ -96,6 +96,16 @@ export default function App() {
     );
   }
 
+  if (isCoffeeBlog) {
+    return (
+      <ErrorBoundary>
+        <ChukkuCoffeeBlog onOpenPolicy={(key) => setActivePolicy(key)} />
+        <PolicyModal policyKey={activePolicy} onClose={() => setActivePolicy(null)} />
+        <RouteLoader />
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       {/* .app-shell must never carry transform, filter, backdrop-filter,
@@ -104,7 +114,7 @@ export default function App() {
           unpin the mobile dock. Height uses 100dvh (small-viewport aware on
           iOS) with a 100vh fallback for older browsers. */}
       <div className="app-shell" style={{ position: 'relative', background: 'var(--bg-surface)' }}>
-        {/* Top Diwali Announcement Banner with Live Countdown */}
+        {/* Top Seasonal Announcement Banner */}
         <DiwaliBanner />
 
         {/* Top Header: Desktop Full Navbar & Mobile Animated CardNav */}
@@ -115,8 +125,8 @@ export default function App() {
           <Hero />
           <TrustBadges />
           <StatsStrip />
-          <DiwaliShowcase />
           <Products />
+          <FestiveSweets />
           <CarouselGallery />
           <HealthBenefits />
           <HeritageStory />

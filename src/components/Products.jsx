@@ -7,24 +7,24 @@ import { products, copy, waOrder, brand, contact } from '../config/site';
 
 
 
-function ProductCard({ p }) {
+export function ProductCard({ p }) {
   const href = `/${p.slug}/`;
   const tap = useTapNavigate(href);
-  const isDiwali = p.badge?.className === 'badge-diwali';
+  const isFestive = p.category === 'festive' || p.badge?.className === 'badge-diwali';
 
   return (
     <div
-      className={`soil-card product-card ${p.grid} ${isDiwali ? 'product-card--diwali' : ''}`}
+      className={`soil-card product-card ${p.grid} ${isFestive ? 'product-card--diwali' : ''}`}
       onPointerDown={tap.onPointerDown}
       onPointerUp={tap.onPointerUp}
       onPointerCancel={tap.onPointerCancel}
     >
-      {/* Top Diwali Ribbon above image so photo remains 100% visible and unmasked */}
-      {isDiwali && (
+      {/* Top Festive Ribbon above image so photo remains 100% visible and unmasked */}
+      {isFestive && (
         <div className="diwali-card-ribbon">
           <span className="diwali-ribbon-sparkle" aria-hidden="true">✨</span>
-          <span className="diwali-ribbon-text">Diwali Special &bull; Limited Time Deal</span>
-          <span className="diwali-ribbon-lamp" aria-hidden="true">🪔</span>
+          <span className="diwali-ribbon-text">{p.badge?.label || 'Festive & Heritage Special'}</span>
+          <span className="diwali-ribbon-lamp" aria-hidden="true">🎄</span>
         </div>
       )}
 
@@ -47,7 +47,7 @@ function ProductCard({ p }) {
           loading="lazy"
           decoding="async"
         />
-        {!isDiwali && (
+        {!isFestive && (
           <div className="product-badge-pos">
             <span className={`badge-pill ${p.badge.className}`}>{p.badge.label}</span>
           </div>
@@ -81,10 +81,10 @@ function ProductCard({ p }) {
           ))}
         </div>
 
-        {p.badge.className === 'badge-diwali' && (
+        {isFestive && (
           <div className="product-diwali-fomo">
-            <span className="diwali-fomo-fire" aria-hidden="true">🪔</span>
-            <span>Limited Festive Run &bull; Fresh Daily Batch</span>
+            <span className="diwali-fomo-fire" aria-hidden="true">🎁</span>
+            <span>Christmas &amp; New Year Batch &bull; Pure Traditional Jaggery</span>
           </div>
         )}
 
@@ -98,32 +98,35 @@ function ProductCard({ p }) {
           <span>Order {p.name}</span>
         </a>
 
-        {/* Internal link to the product's own page. This is how
-            crawlers discover those routes, and how a visitor who
-            wants detail gets it without leaving for WhatsApp. */}
+        {/* Internal link to the product's own page (plus seasonal recipe if linked). */}
         <a href={href} className="product-learn-more">
           Read about {p.name} &rsaquo;
         </a>
+        {p.recipeBlog && (
+          <a href={p.recipeBlog} className="product-recipe-link">
+            ☕ Cozy Winter Recipe: Chukku Karupatti Coffee &rsaquo;
+          </a>
+        )}
       </div>
     </div>
   );
 }
 
 export default function Products() {
+  const coreProducts = products.filter((p) => p.category !== 'festive');
+
   return (
     <section id="products" className="products-section">
       <div className="container">
         <div className="products-header">
-          <span className="badge-pill badge-cream">Artisanal Collection</span>
-          <h2 className="products-title">Our Pure Palm Offerings</h2>
-          <p className="products-subtitle">
-            Harvested sustainably and crafted using time-tested methods to preserve vital nutrients and unmatched rich flavor.
-          </p>
+          <span className="badge-pill badge-cream">{copy.productsEyebrow}</span>
+          <h2 className="products-title">{copy.productsTitle}</h2>
+          <p className="products-subtitle">{copy.productsSubtitle}</p>
         </div>
 
         <div className="products-grid">
-          {products.map((p, idx) => (
-            <ProductCard key={idx} p={p} />
+          {coreProducts.map((p) => (
+            <ProductCard key={p.slug} p={p} />
           ))}
         </div>
       </div>

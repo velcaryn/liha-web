@@ -1061,7 +1061,7 @@ body.has-diwali-marquee .blog-page {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 0.85rem;
+  padding: 0.38rem 0.65rem;
   box-sizing: border-box;
   background: linear-gradient(135deg, rgba(254, 243, 199, 0.98) 0%, rgba(253, 230, 138, 0.95) 100%);
   border: 1.5px solid #f59e0b;
@@ -1090,7 +1090,7 @@ body.has-diwali-marquee .blog-page {
 }
 
 .hero-ribbon-diya {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   animation: diya-flicker 2s infinite ease-in-out;
   flex-shrink: 0;
 }
@@ -1098,7 +1098,7 @@ body.has-diwali-marquee .blog-page {
 .hero-ribbon-track {
   flex: 1;
   min-width: 0;
-  padding: 0 0.5rem;
+  padding: 0 0.35rem;
   display: flex;
   justify-content: center;
   animation: ribbonWordFade 0.4s ease-out;
@@ -1111,7 +1111,7 @@ body.has-diwali-marquee .blog-page {
 }
 
 .hero-ribbon-text {
-  font-size: clamp(0.74rem, 2.1vw, 0.86rem);
+  font-size: clamp(0.72rem, 3.3vw, 0.86rem);
   font-weight: 700;
   color: #78350f;
   letter-spacing: 0.01em;
@@ -1125,12 +1125,12 @@ body.has-diwali-marquee .blog-page {
 .hero-ribbon-action {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
   background: linear-gradient(90deg, #d97706 0%, #b45309 100%);
   color: #ffffff;
-  padding: 0.35rem 0.75rem;
+  padding: 0.32rem 0.62rem;
   border-radius: var(--radius-full);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1847,4 +1847,530 @@ body.has-diwali-marquee .blog-page {
   gap: 1rem;
   align-items: center;
 }
+
+/* ==========================================================================
+   Year-End Winter Accents, Hero Recipe Pill & Festive Sweets Section
+   ========================================================================== */
+.hero-winter-recipe-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-container-lowest);
+  border: 1px solid var(--outline-variant);
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--soil-shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-winter-recipe-pill:hover {
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--soil-shadow);
+  }
+}
+
+.product-recipe-link {
+  display: block;
+  text-align: center;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-container-high);
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-recipe-link:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Festive & Heritage Sweets Section (#festive-sweets) ---------- */
+.festive-sweets-section {
+  position: relative;
+  padding: 3rem 0 3.75rem;
+  background: linear-gradient(180deg, #fff5ef 0%, #fceae5 50%, #fff8f6 100%);
+  border-top: 2px solid rgba(217, 119, 6, 0.28);
+  border-bottom: 2px solid rgba(45, 90, 39, 0.16);
+  overflow: hidden;
+}
+
+.festive-backdrop-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.festive-twinkle {
+  position: absolute;
+  font-size: 1.35rem;
+  opacity: 0.65;
+  animation: sparkle-float 4.2s ease-in-out infinite alternate;
+}
+
+.festive-twinkle.t-1 { top: 2.5rem; left: 5%; animation-delay: 0s; }
+.festive-twinkle.t-2 { top: 4.5rem; right: 6%; animation-delay: 1s; }
+.festive-twinkle.t-3 { bottom: 2.5rem; right: 9%; animation-delay: 1.8s; }
+
+.festive-container {
+  position: relative;
+  z-index: 2;
+}
+
+.festive-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+}
+
+.festive-section-title {
+  font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+  margin: 0.65rem 0 0.25rem;
+  color: var(--primary);
+}
+
+.festive-section-tamil {
+  font-size: clamp(0.98rem, 2vw, 1.15rem);
+  font-weight: 600;
+  color: var(--secondary);
+  margin: 0 0 0.65rem;
+}
+
+.festive-section-subtitle {
+  color: var(--text-variant);
+  font-size: clamp(0.92rem, 2vw, 1.04rem);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Hamper Spotlight Card */
+.festive-hamper-card {
+  background: linear-gradient(135deg, #fffdfb 0%, #fff3eb 100%);
+  border: 2px solid #d97706;
+  box-shadow: 0 12px 34px rgba(180, 83, 9, 0.14);
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.festive-hamper-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .festive-hamper-grid {
+    grid-template-columns: 0.95fr 1.25fr;
+  }
+}
+
+.festive-hamper-media {
+  position: relative;
+  height: 240px;
+}
+
+@media (min-width: 860px) {
+  .festive-hamper-media {
+    height: 100%;
+    min-height: 330px;
+  }
+}
+
+.festive-hamper-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.festive-hamper-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+}
+
+.festive-hamper-body {
+  padding: 1.35rem 1.25rem 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .festive-hamper-body {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.festive-hamper-title {
+  font-family: var(--font-serif, inherit);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.25;
+  color: var(--primary);
+  margin: 0 0 0.65rem;
+}
+
+.festive-hamper-desc {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-variant);
+  margin: 0 0 1.25rem;
+}
+
+/* 2-Card Grid for Athirasam & Munthiri Kothu */
+.festive-sweets-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 768px) {
+  .festive-sweets-section {
+    padding: 4.5rem 0 5rem;
+  }
+  .festive-sweets-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* ---------- Chukku Karupatti Coffee Blog Extras ---------- */
+.blog-hero-img--coffee {
+  max-height: 540px;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.blog-figcaption {
+  padding: 0.85rem 1.15rem;
+  font-size: 0.86rem;
+  color: var(--text-variant);
+  background: var(--bg-container-lowest);
+  border-top: 1px solid var(--outline-variant);
+  font-style: italic;
+}
+
+.blog-geo-summary {
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-container-lowest);
+  border: 1.5px solid var(--secondary);
+}
+
+.blog-geo-title {
+  font-family: var(--font-serif, inherit);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.blog-geo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem 1.25rem;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+@media (min-width: 640px) {
+  .blog-geo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.blog-tamil-quote {
+  margin: 1.75rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #fffdfb 0%, #f8ede9 100%);
+  border-left: 4px solid var(--secondary);
+}
+
+.quote-tamil {
+  font-size: clamp(1.08rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.65;
+  margin: 0 0 0.65rem;
+}
+
+.quote-translit {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.45rem;
+}
+
+.quote-meaning {
+  font-size: 0.94rem;
+  color: var(--text-variant);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.blog-recipe-card {
+  padding: 1.5rem;
+  background: var(--bg-container-lowest);
+  border: 1.5px solid var(--outline-variant);
+}
+
+.blog-recipe-header {
+  margin-bottom: 1.25rem;
+}
+
+.blog-recipe-heading {
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  color: var(--primary);
+  margin: 0.6rem 0 0;
+}
+
+.blog-recipe-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .blog-recipe-cols {
+    grid-template-columns: 0.9fr 1.2fr;
+  }
+}
+
+.blog-recipe-cols h4 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--secondary);
+  margin: 0 0 0.75rem;
+}
+
+.blog-inline-link {
+  color: var(--secondary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-steps-list {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.blog-steps-list li {
+  margin-bottom: 0.85rem;
+}
+
+.blog-ingredient-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg-container-lowest);
+  border: 1.5px solid var(--secondary);
+}
+
+@media (min-width: 720px) {
+  .blog-ingredient-card {
+    grid-template-columns: 280px 1fr;
+    align-items: center;
+  }
+}
+
+.blog-ingredient-media {
+  height: 240px;
+}
+
+@media (min-width: 720px) {
+  .blog-ingredient-media {
+    height: 100%;
+    min-height: 280px;
+  }
+}
+
+.blog-ingredient-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-ingredient-body {
+  padding: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .blog-ingredient-body {
+    padding: 1.5rem 1.75rem 1.5rem 0.5rem;
+  }
+}
+
+.blog-ingredient-body h3 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin: 0.6rem 0 0.65rem;
+}
+
+.blog-ingredient-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.blog-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.blog-qa-item {
+  padding: 1.15rem 1.25rem;
+  background: var(--bg-container-lowest);
+}
+
+.blog-qa-item h3 {
+  font-size: 1.05rem;
+  color: var(--primary);
+  margin: 0 0 0.4rem;
+}
+
+.blog-qa-item p {
+  font-size: 0.94rem;
+  color: var(--text-variant);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.blog-other-products {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.blog-plugs-title {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  color: var(--primary);
+  margin: 0 0 0.4rem;
+}
+
+.blog-plugs-sub {
+  font-size: 0.95rem;
+  color: var(--text-variant);
+  margin: 0 0 1.5rem;
+}
+
+.blog-plugs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .blog-plugs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 860px) {
+  .blog-plugs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.blog-plug-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-container-lowest);
+}
+
+.blog-plug-link {
+  display: block;
+  height: 155px;
+  overflow: hidden;
+}
+
+.blog-plug-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blog-plug-body {
+  padding: 0.95rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.blog-plug-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.blog-plug-name {
+  font-family: var(--font-serif, inherit);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  margin-bottom: 0.45rem;
+}
+
+.blog-plug-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--bg-container-high);
+}
+
+.blog-plug-wa {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--secondary);
+  text-decoration: none;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.blog-plug-read {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
 

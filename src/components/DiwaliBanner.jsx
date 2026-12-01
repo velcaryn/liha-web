@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { waLink, brand } from '../config/site';
 
 export default function DiwaliBanner() {
-  const festiveOrderMsg = `Hi ${brand.name} team, Diwali Sale is LIVE! I would like to order the festive sweets (Athirasam & Munthiri Kothu).`;
+  const seasonalOrderMsg = `Hi ${brand.name} team, I saw the Year-End Sale! I would like to order Karupatti, Chukku Karupatti, and Festive Sweets.`;
 
   useEffect(() => {
     document.body.classList.add('has-diwali-marquee');
@@ -12,22 +12,21 @@ export default function DiwaliBanner() {
   }, []);
 
   const tickerItems = [
-    '💥 Diwali Sale LIVE now!! Order Now!! 🪔',
-    'Handcrafted Athirasam & Kanyakumari Munthiri Kothu',
-    'Pure Traditional Jaggery & Zero Preservatives',
-    'Limited Festive Batches • Fresh Daily Boil',
-    '💥 Diwali Sale LIVE now!! Order Now!! 🪔',
-    'Fast Doorstep Dispatches Across India • Pre-Orders Closing Soon',
+    '✨ Year-End Sale LIVE now!! Order Fresh December Batches 🎄',
+    'Cozy Winter Ritual: Immunity-Warming Chukku Karupatti Coffee',
+    'Christmas & New Year 2027 Gifting: Athirasam & Kanyakumari Munthiri Kothu',
+    '100% Pure Palmyra Nectar & Traditional Jaggery • Zero Refined Sugar',
+    '🎆 Welcome 2027 Pure & Sweet • Express Dispatch Across India',
   ];
 
   return (
-    <aside className="diwali-marquee-bar" aria-label="Diwali Sale Announcement">
+    <aside className="diwali-marquee-bar" aria-label="Year-End Sale Announcement">
       <a
-        href={waLink(festiveOrderMsg)}
+        href={waLink(seasonalOrderMsg)}
         target="_blank"
         rel="noopener noreferrer"
         className="diwali-marquee-link"
-        title="Chat on WhatsApp to order Diwali sweets"
+        title="Chat on WhatsApp to order December Year-End batches"
       >
         <div className="diwali-marquee-track" aria-hidden="true">
           {/* Repeated items for seamless infinite slow moving marquee */}
