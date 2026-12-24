@@ -21,8 +21,24 @@ cwebp -q 82 source.png -o public/images/<slug>.webp
 ```
 
 If the source is portrait or landscape, centre-crop to a square before
-converting, or the card will crop it unpredictably. Check the result at
-900x900 before moving on.
+converting. This square is the original: it feeds the schema and is what
+the site falls back to.
+
+## 1b. Lift it off its background
+
+Every product on the site stands on its own colour, in front of its Tamil
+name, so it needs a cut-out. On a Mac (macOS 14 or later, with
+`pip3 install pillow numpy`):
+
+```sh
+python3 scripts/cutouts/make.py <slug>
+```
+
+It writes three sizes to `public/images/cutouts/` and records the shape in
+`src/config/cutouts.json`. The original photo is never changed. Look at the
+result on a dark tile and a pale one: what gives a bad cut-out away is a
+light rim. Skip this step and the site shows the plain square instead, which
+works but looks out of place.
 
 ## 2. Add the product to `src/config/site.js`
 
@@ -32,22 +48,30 @@ Append to the `products` array:
 {
   name: 'Product Name',
   slug: 'product-name',          // becomes /product-name/
-  focus: '50% 50%',              // object-position for the card crop
-  tamil: 'தமிழ் பெயர்',
+  tamil: 'தமிழ் பெயர்',            // set huge behind the product
+  tone: 'turmeric',              // turmeric, leaf, rose, kumkum or green
   subtitle: 'Short English descriptor',
   img: '/images/product-name.webp',
-  badge: { label: 'Short Badge', className: 'badge-green' },  // or badge-orange / badge-cream
+  badge: { label: 'Short Badge' },
   desc: 'One or two sentences for the home page card.',
   tags: ['Tag One', 'Tag Two', 'Tag Three'],   // exactly 3 reads best
-  grid: 'product-card--narrow',  // see the grid note below
 }
 ```
 
-**The grid field.** The home page bento is a 12 column grid:
-`--wide` spans 7, `--narrow` spans 5, `--full` spans 12 and lays the image
-beside the copy. Rows must add to 12, so keep the wide/narrow pairs
-balanced and use `--full` for a leftover odd card. With five products the
-current arrangement is wide, narrow / narrow, wide / full.
+**Picking a tone.** Colour and text swap sides from one row to the next,
+like the strips of a palm-leaf box, so two neighbours should not share a
+tone. Choose the one the product shows up best on: pale products on `kumkum`
+or `green`, dark ones on `turmeric`, `leaf` or `rose`.
+
+**Two optional fields.** `wordEm` is the width of the longest word of the
+Tamil name in the headline face. It is estimated when missing, so add it only
+if the name does not fill its tile. `bleed: 'left'` is for a photo whose
+subject runs off its left side: it hangs from that corner of the tile, with
+the name underneath, so the cut edge is never seen.
+
+**The home page grid.** An odd number of products fills it, because the
+heading takes the first two places on a wide screen. With an even number,
+check the last row.
 
 ## 3. Add the long-form page copy
 
@@ -67,8 +91,7 @@ exactly or the route renders nothing:
 }
 ```
 
-Four sections is the house pattern and it fills the 2x2 card grid on the
-product page exactly. Keep the copy descriptive and factual. Traditional
+Four sections is the house pattern. Keep the copy descriptive and factual. Traditional
 use can be described as traditional use; health claims cannot be made.
 See the note above `productPages` in the config.
 
@@ -106,8 +129,9 @@ under 200 words, which is the usual sign that step 3 was missed.
 
 Then `npm run preview` and check:
 
-- the new card appears on the home page and the grid still tiles cleanly
-- `/product-name/` loads with image, buy panel, detail cards and related products
+- the new product appears on the home page, its name fills the tile, and the
+  last row is not left half empty
+- `/product-name/` loads with its tile, order button, details and other products
 - the WhatsApp button opens with the right prefilled message
 - the share button copies the right URL
 - `dist/images/og/product-name.jpg` exists and looks right
@@ -127,11 +151,11 @@ npm run indexnow
   `src/config/site.js` and bakes a crawlable HTML file per route.
 - **auto** Share preview image. `scripts/og-images.mjs` renders a real
   1200x630 JPEG per product at build time.
-- **auto** Navbar and mobile CardNav product links, derived from `products`.
-- **auto** The order form dropdown in `ContactSection.jsx`, derived from
+- **auto** The phone menu's product links, derived from `products`.
+- **auto** The order form's picture options in `ContactSection.jsx`, derived from
   `products`. Only the short badge label is hand-keyed, in `ORDER_BADGES`
   in that file, and it falls back to empty if you skip it.
-- **auto** The "Explore our other products" rail on every other product page.
+- **auto** The "Explore our other products" strip on every other product page.
 
 ## If you rename or remove a slug
 

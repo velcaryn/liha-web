@@ -126,30 +126,30 @@ Every color, radius, shadow, and transition is a CSS custom property on
 `:root`. A component with `#2d5a27` hardcoded is a bug. Re-theming for a new
 client should mean editing the token block, nothing else.
 
-The Liha palette is a warm earth system - swap the values, keep the
-structure:
+Liha's tokens are at the top of `src/index.css`. For another client, swap the
+values and keep the structure:
 
 ```css
---font-serif / --font-sans           /* headings serif, body sans */
---bg-surface                         /* page ground */
---bg-container-lowest .. -highest    /* 5-step elevation ramp */
---primary / --primary-container / --on-primary / --on-primary-container
---secondary / --secondary-hover / --secondary-container / --on-secondary
---accent-*                           /* 1-2 accents, no more */
---text-main / --text-variant / --text-muted
---outline / --outline-variant
---soil-shadow-sm / --soil-shadow / --soil-shadow-hover
---radius-sm 8 / -md 12 / -lg 16 / -xl 24 / -full 9999px
---transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1)
---safe-bottom: env(safe-area-inset-bottom, 0px)
+--font-display / --font-body         /* one face to be seen, one to be read */
+--color-leaf, -deep, -mid, -pale, -wash    /* the everyday range, the frame */
+--color-turmeric, -deep              /* order. The only filled button */
+--color-kumkum, -deep / --color-rose, -wash   /* festive */
+--color-ink, -2 / --color-soil       /* text, footer */
+--color-paper, -2 / --color-rule / --color-field
+--color-on-dark, -2                  /* text on any dark ground */
+--space-2xs .. --space-2xl / --space-head / --section
+--text-sm .. --text-h2 / --radius-control / --dur-* / --ease-out
+.tone-turmeric, -leaf, -rose, -kumkum, -green   /* ground, name, text */
 ```
 
-The `--on-*` pairs are the discipline worth keeping: every background token
-has a matching foreground token, so contrast is decided once in the palette
-rather than guessed per component.
+The `.tone-*` classes are the discipline worth keeping: each sets a ground, a
+name colour and a text colour together, so contrast is decided once in the
+palette rather than guessed per component. Two pairs to avoid at reading size:
+gold on kumkum and rose on kumkum are both under 4.5:1. Use them large, or use
+`--color-on-dark`.
 
-Headings serif, body sans. It is the cheapest way to look designed rather
-than templated.
+Pick the display face for the client's own language first. Liha's is Anek
+Tamil because the product names are Tamil and are set at poster size.
 
 ### Breakpoints
 
@@ -267,6 +267,18 @@ component says 6-12. Google reads one, the customer reads the other.
 
 ### Fonts without blocking render
 
+Best is to host them yourself, as Liha does in `public/fonts/`: no second
+company to connect to, nothing extra in the security header, and the share
+cards are drawn with the same files. Keep only the weights and scripts in
+use, split by `unicode-range`, with `font-display: swap`, and preload just
+the ones needed at the top of the page:
+
+```html
+<link rel="preload" href="/fonts/<file>.woff2" as="font" type="font/woff2" crossorigin />
+```
+
+If a site has to use Google Fonts:
+
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -326,6 +338,8 @@ Notes:
   form that hits a server.
 - `X-Frame-Options: DENY` plus `frame-ancestors` would be better still.
 - Cache rule ordering matters: `/assets/*` before `/*`.
+- With self-hosted fonts, drop both Google Fonts hosts: `style-src 'self'
+  'unsafe-inline'; font-src 'self'`. Liha's own `netlify.toml` already has.
 
 ### Custom domain
 

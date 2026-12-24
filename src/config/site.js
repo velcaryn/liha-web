@@ -16,7 +16,7 @@ export const brand = {
   tagline: 'Palm & Soil',
   domain: 'https://lihashop.in',
   logo: '/images/logo.webp',
-  ogImage: '/images/og-preview.jpg',
+  ogImage: '/images/og/home.jpg',
   description:
     'Pure, unrefined Palmyra palm jaggery from Tamil Nadu. No chemicals, no bleaching, no preservatives.',
 };
@@ -49,120 +49,153 @@ export function waOrder(productName) {
   return waLink(`Hi, I would like to order ${productName}`);
 }
 
+// ── Season ───────────────────────────────────────────────
+// Every seasonal line on the site comes from this one block: the strip above
+// the menu, the countdown beside the hamper, and the note on the two sweets.
+// It retires itself. On `target` the countdown turns into `arrived`; on
+// `endsAt` the strip, the countdown and the notes all disappear, so nobody
+// meets a finished countdown in February. For the next festival, change the
+// dates and the lines here. Times are the visitor's own local time.
+export const season = {
+  target: '2027-01-01T00:00:00',
+  endsAt: '2027-01-11T00:00:00',
+  strip: 'Year-End Sale LIVE now! Order Fresh December Batches',
+  stripArrived: 'Welcome 2027! Fresh Batches',
+  title: 'New Year 2027 Countdown',
+  arrived: 'Welcome 2027! Fresh Batches',
+  toGo: 'to New Year 2027',
+  note: 'Enjoy the final month of the year. Fresh winter & Christmas gift batches shipping across India before New Year 2027.',
+  sweetsNote: 'Christmas & New Year Batch, Pure Traditional Jaggery',
+  batchTitle: 'Festive & Heritage Special, Year-End Batch',
+  batchLead: 'Fresh December batch shipping now',
+  batchRest: 'for Christmas gatherings & New Year 2027 gifting. Crafted with pure traditional jaggery.',
+};
+
 // ── Products ─────────────────────────────────────────────
+// `tone` is the product's own colour, used behind its cut-out on the home
+// page, its page and the order form: turmeric, leaf, rose, kumkum or green.
+// `wordEm` is the width of the longest word of the Tamil name, in ems, in the
+// headline face. It sizes the name to fill its tile. Leave it out and the
+// width is estimated from the letters (see components/NameTile.jsx).
+// Cut-outs live in /images/cutouts and are made with scripts/cutouts.
 export const products = [
   {
     name: 'Karupatti',
     slug: 'karupatti',
-    // Framing for the cropped card image, set with the drag tool
-    // (npm run frame) and baked in here. See scripts/frame-images.md.
-    focus: '51% 31%',
     tamil: 'கருப்பட்டி',
     subtitle: 'Pure Dark Palm Jaggery',
     img: '/images/karupatti.webp',
-    badge: { label: 'Traditional Heritage', className: 'badge-green' },
+    badge: { label: 'Traditional Heritage' },
     desc: 'Rich, dark brown solid blocks of traditional Indian palm sugar. Purely unrefined, free from sulfur and bleaching chemicals.',
     tags: ['Unrefined', 'Naturally Low Glycemic', 'Deep Caramel Taste'],
-    grid: 'product-card--wide',
     category: 'core',
+    tone: 'turmeric',
+    wordEm: 4.12,
   },
   {
     name: 'Panam Karkandu',
     slug: 'panam-karkandu',
-    // Framing for the cropped card image, set with the drag tool
-    // (npm run frame) and baked in here. See scripts/frame-images.md.
-    focus: '55% 83%',
     tamil: 'பனங்கற்கண்டு',
     subtitle: 'Palm Candy Crystals',
     img: '/images/panam-karkandu.webp',
-    badge: { label: 'Natural Crystals', className: 'badge-orange' },
+    badge: { label: 'Natural Crystals' },
     desc: 'Translucent, crystalline palm sugar naturally formed through slow evaporation. Celebrated in Siddha wellness.',
     tags: ['Slow Crystallised', 'Traditional Coolant', 'Mineral-Rich Sweetener'],
-    grid: 'product-card--narrow',
     category: 'core',
+    tone: 'leaf',
+    wordEm: 7.09,
   },
   {
     name: 'Chukku Karupatti',
     slug: 'chukku-karupatti',
     // Centred product crop, set by eye against the 2026-09-19 photo.
-    focus: '50% 50%',
     tamil: 'சுக்கு கருப்பட்டி',
     subtitle: 'Dry Ginger Palm Jaggery',
     img: '/images/chukku-karupatti.webp',
-    badge: { label: 'Winter Wellness', className: 'badge-green' },
+    badge: { label: 'Winter Wellness' },
     desc: 'Bite-sized cubes of palm jaggery infused with warming dry ginger and black pepper. Essential for cozy winter Chukku Karupatti coffee.',
     tags: ['Dry Ginger & Pepper', 'Warming Spice Blend', 'Winter Favourite'],
-    grid: 'product-card--narrow',
     category: 'core',
+    tone: 'rose',
+    wordEm: 4.12,
     recipeBlog: '/chukku-karupatti-coffee/',
   },
   {
     name: 'Vattu Karupatti',
     slug: 'vattu-karupatti',
-    // Framing for the cropped card image, set with the drag tool
-    // (npm run frame) and baked in here. See scripts/frame-images.md.
-    focus: '49% 62%',
     tamil: 'வட்டு கருப்பட்டி',
     subtitle: 'Rare Male Palm Nectar Delicacy',
     img: '/images/vattu-karupatti.webp',
-    badge: { label: 'Rare & Limited Edition', className: 'badge-cream' },
+    badge: { label: 'Rare & Limited Edition' },
     desc: 'An exquisite artisanal delicacy crafted exclusively from the limited Padaneer tapped from Male Palm trees (ஆண் பனை). This unique nectar gives Vattu Karupatti its distinctive lighter golden shade and refined sweetness.',
     tags: ['Tapped from Male Palms', 'Distinctive Light Shade', 'Seasonal Batch'],
-    grid: 'product-card--wide',
     category: 'core',
+    tone: 'kumkum',
+    wordEm: 4.12,
+    // The photo is cropped on its left, so the cut-out sits flush to that edge.
+    bleed: 'left',
   },
   {
     name: 'Panam Kilangu Maavu',
     slug: 'panam-kilangu-maavu',
     // Centred product crop, set by eye against the 2026-09-19 photo.
-    focus: '50% 50%',
     tamil: 'பனங்கிழங்கு மாவு',
     subtitle: 'Palm Sprouts Powder',
     img: '/images/panam-kilangu-maavu.webp',
-    badge: { label: 'Wholesome Staple', className: 'badge-orange' },
+    badge: { label: 'Wholesome Staple' },
     desc: 'Fine flour milled from sun-dried Palmyra palm sprouts, a traditional Tamil staple valued for its fibre and gentle, grounding nature.',
     tags: ['Sun-Dried & Milled', 'Naturally Gluten-Free', 'Traditional Porridge Flour'],
-    grid: 'product-card--full',
     category: 'core',
+    tone: 'green',
+    wordEm: 5.98,
   },
   {
     name: 'Athirasam',
     slug: 'athirasam',
-    focus: '50% 50%',
     tamil: 'அதிரசம்',
     subtitle: 'Traditional Festive Jaggery Sweet',
     img: '/images/athirasam.webp',
-    badge: { label: 'Festive & Heritage Special', className: 'badge-diwali' },
+    badge: { label: 'Festive & Heritage Special' },
     desc: 'Tamil Nadu’s cherished heirloom sweet, handcrafted with aged raw rice flour and bubbling pure traditional jaggery syrup. Crispy golden edges with a warm caramel center, ideal for Christmas gatherings and New Year 2027 gifting.',
     tags: ['Pure Jaggery', 'Traditional Aged Dough', 'Crisp & Soft Texture'],
-    grid: 'product-card--festive',
     category: 'festive',
+    tone: 'turmeric',
+    wordEm: 3.56,
   },
   {
     name: 'Munthiri Kothu',
     slug: 'munthiri-kothu',
-    focus: '50% 50%',
     tamil: 'முந்திரி கொத்து',
     subtitle: 'Kanyakumari Heritage Jaggery Delicacy',
     img: '/images/munthiri-kothu.webp',
-    badge: { label: 'Kanyakumari Festive Special', className: 'badge-diwali' },
+    badge: { label: 'Kanyakumari Festive Special' },
     desc: 'The celebrated heirloom delicacy of Kanyakumari. Roasted green gram, grated coconut, and dry ginger steeped in molten pure jaggery, shaped into clusters and fried in a crisp shell for year-end celebrations.',
     tags: ['Kanyakumari Heirloom', 'Roasted Moong & Coconut', 'Traditional Pure Jaggery'],
-    grid: 'product-card--festive',
     category: 'festive',
+    tone: 'green',
+    wordEm: 3.54,
   },
 ];
 
 // ── Trust badges ─────────────────────────────────────────
 export const trustBadges = [
-  { icon: '/images/no-artificial-colors.webp', title: 'No Artificial Colors' },
-  { icon: '/images/zero-preservatives.webp', title: 'Zero Preservatives' },
-  { icon: '/images/locally-sourced.webp', title: 'Locally Sourced' },
-  { icon: '/images/hygienically-packed.webp', title: 'Hygienically Packed' },
+  { icon: '/images/cutouts/trust-no-artificial-colors.webp', title: 'No Artificial Colors' },
+  { icon: '/images/cutouts/trust-zero-preservatives.webp', title: 'Zero Preservatives' },
+  { icon: '/images/cutouts/trust-locally-sourced.webp', title: 'Locally Sourced' },
+  { icon: '/images/cutouts/trust-hygienically-packed.webp', title: 'Hygienically Packed' },
 ];
 
 // ── Section copy ─────────────────────────────────────────
 export const copy = {
+  heroTitle: 'Traditional Palm Jaggery & Year-End Festive Delicacies',
+  heroTamil: 'உண்மையான பனை கருப்பட்டி & குளிர்கால பாரம்பரிய சுவைகள்',
+  heroDesc:
+    'Zero chemical bleaching, zero preservatives. Warm chilly December mornings with dry-ginger Chukku Karupatti coffee, and celebrate Christmas & New Year 2027 with handcrafted Athirasam and Munthiri Kothu.',
+  heroFacts: [
+    '100% Pure & Unbleached',
+    'Wood-Fired Small Batches',
+    'Christmas & NYE Delivery Across India',
+  ],
   productsEyebrow: 'Artisanal Collection',
   productsTitle: 'Our Pure Palm Offerings',
   productsSubtitle:

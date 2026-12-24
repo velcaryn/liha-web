@@ -84,8 +84,8 @@
     <meta property="og:url" content="https://lihashop.in/" />
     <meta property="og:title" content="Liha's Karupatti | Pure Palm Jaggery, Winter Chukku &amp; Festive Sweets" />
     <meta property="og:description" content="Pure unrefined Palmyra Karupatti, winter dry-ginger Chukku Karupatti, Panam Karkandu, plus handcrafted Athirasam and Munthiri Kothu. Order fresh batches on WhatsApp." />
-    <meta property="og:image" content="https://lihashop.in/images/og-preview.jpg" />
-    <meta property="og:image:secure_url" content="https://lihashop.in/images/og-preview.jpg" />
+    <meta property="og:image" content="https://lihashop.in/images/og/home.jpg?v=__BUILD_ID__" />
+    <meta property="og:image:secure_url" content="https://lihashop.in/images/og/home.jpg?v=__BUILD_ID__" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -97,7 +97,7 @@
     <meta name="twitter:url" content="https://lihashop.in/" />
     <meta name="twitter:title" content="Liha's Karupatti | Pure Traditional Palm Jaggery" />
     <meta name="twitter:description" content="100% Pure, Unrefined Palmyra Palm Jaggery, Panam Karkandu, Chukku Karupatti, and Vattu Karupatti directly from Tamil Nadu artisans." />
-    <meta name="twitter:image" content="https://lihashop.in/images/og-preview.jpg" />
+    <meta name="twitter:image" content="https://lihashop.in/images/og/home.jpg?v=__BUILD_ID__" />
 
     <!-- Geo & Regional Tags -->
     <meta name="geo.region" content="IN-TN" />
@@ -124,7 +124,7 @@
           "name": "Liha's Karupatti",
           "url": "https://lihashop.in/",
           "logo": "https://lihashop.in/images/logo.webp",
-          "image": "https://lihashop.in/images/og-preview.jpg",
+          "image": "https://lihashop.in/images/og/home.jpg",
           "description": "Authentic, 100% pure Palmyra palm jaggery, Panam Karkandu, and artisanal palm sweets handcrafted in Tamil Nadu since 2019.",
           "telephone": "+91-9597959549",
           "priceRange": "₹₹",
@@ -298,12 +298,15 @@
     }
     </script>
 
-    <!-- Google Fonts: Literata & Be Vietnam Pro -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet" /></noscript>
+    <!-- Fonts are self-hosted from /public/fonts (Anek Tamil and Mukta Malar,
+         both SIL Open Font License). Two reasons: they cover Tamil and Latin
+         in one design, and the browser no longer waits on two Google hosts
+         before it can show text. Declared in src/index.css with
+         font-display: swap, so they never block the first paint. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/anek-tamil-700-tamil.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/anek-tamil-700-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/mukta-malar-400-latin.woff2" crossorigin />
+    <meta name="theme-color" content="#0f4434" />
   </head>
   <body>
     <div id="root"></div>

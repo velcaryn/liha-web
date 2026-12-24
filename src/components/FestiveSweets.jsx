@@ -1,110 +1,88 @@
 import React from 'react';
-import { products, copy, waLink, brand } from '../config/site';
+import { products, copy, season, waLink, brand } from '../config/site';
 import { ProductCard } from './Products';
+import { Cutout } from './NameTile';
 import WhatsAppIcon from './WhatsAppIcon';
-import SkeletonImage from './SkeletonImage';
+import useSeason from '../hooks/useSeason';
+
+/** The countdown. Real, in minutes, and gone once the season is over. */
+function Countdown() {
+  const now = useSeason();
+  if (now.phase === 'over') return null;
+
+  const arrived = now.phase === 'arrived';
+  const bookMsg = `Hi ${brand.shortName} team, I want to book a ${arrived ? 'Welcome 2027 festive batch' : 'Year-End festive batch before 2027'}!`;
+  const units = [['days', 'Days'], ['hours', 'Hours'], ['minutes', 'Mins']];
+
+  return (
+    <div className="count" data-nosnippet="">
+      <h3>{arrived ? season.arrived : season.title}</h3>
+      {now.phase === 'before' && (
+        <>
+          <div role="timer" aria-label="Countdown to New Year 2027">
+            <dl>
+              {units.map(([key, label]) => (
+                <div key={key}>
+                  <dt>{label}</dt>
+                  <dd>{String(now[key]).padStart(2, '0')}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <p>{season.note}</p>
+        </>
+      )}
+      <a href={waLink(bookMsg)} target="_blank" rel="noopener noreferrer" className="link">Book a Welcome 2027 batch</a>
+    </div>
+  );
+}
 
 export default function FestiveSweets() {
   const festiveProducts = products.filter((p) => p.category === 'festive');
   const comboMsg = `Hi ${brand.name} team, I would like to order the Festive & Heritage Sweets Hamper (Athirasam & Munthiri Kothu) for December / New Year 2027.`;
 
   return (
-    <section id="festive-sweets" className="festive-sweets-section" aria-labelledby="festive-sweets-heading">
-      {/* Subtle Seasonal Twinkle Accents */}
-      <div className="festive-backdrop-stars" aria-hidden="true">
-        <span className="festive-twinkle t-1">✨</span>
-        <span className="festive-twinkle t-2">🎄</span>
-        <span className="festive-twinkle t-3">🎆</span>
-      </div>
-
-      <div className="container festive-container">
-        <div className="festive-section-header">
-          <span className="badge-pill badge-diwali">{copy.festiveEyebrow}</span>
-          <h2 id="festive-sweets-heading" className="festive-section-title">
-            {copy.festiveTitle}
-          </h2>
-          <p className="festive-section-tamil" lang="ta">
-            {copy.festiveTamil}
-          </p>
-          <p className="festive-section-subtitle">
-            {copy.festiveSubtitle}
-          </p>
+    <section id="festive-sweets" className="section festive on-dark" aria-labelledby="festive-sweets-heading">
+      <div className="wrap">
+        <div className="festive__top">
+          <div className="head">
+            <h2 id="festive-sweets-heading">{copy.festiveTitle}</h2>
+            <p className="festive__tamil" lang="ta">{copy.festiveTamil}</p>
+            <p>{copy.festiveSubtitle}</p>
+          </div>
+          <Countdown />
         </div>
 
-        {/* Festive Gifting Hamper Spotlight */}
-        <div className="soil-card festive-hamper-card">
-          <div className="festive-hamper-grid">
-            <div className="festive-hamper-media">
-              <SkeletonImage
-                src="/images/diwali-collage.webp"
+        <div className="festive__goods">
+          <article className="hamper">
+            <div className="hamper__photo">
+              <Cutout
+                slug="diwali-collage"
+                fallback="/images/diwali-collage.webp"
                 alt="Festive and Heritage Tamil Sweets Hamper featuring Athirasam and Munthiri Kothu"
-                width={1024}
-                height={1024}
-                className="festive-hamper-img"
-                loading="lazy"
-                decoding="async"
+                sizes="(min-width: 1100px) 600px, 88vw"
               />
-              <div className="festive-hamper-badge">
-                <span className="badge-pill badge-diwali">Year-End Gift Hamper</span>
-              </div>
             </div>
-
-            <div className="festive-hamper-body">
-              <div className="diwali-header-chip">
-                <span aria-hidden="true">🎁</span>
-                <span>Christmas &amp; New Year 2027 Edition</span>
-              </div>
-              <h3 className="festive-hamper-title">
-                Share Heritage Sweetness Before 2027 Begins
-              </h3>
-              <p className="festive-hamper-desc">
+            <div className="hamper__text">
+              <h3>Share Heritage Sweetness Before 2027 Begins</h3>
+              <p className="hamper__edition">Year-End Gift Hamper, {copy.festiveEyebrow}</p>
+              <p>
                 Pair golden melt-in-mouth <strong>Athirasam</strong> with crispy Kanyakumari <strong>Munthiri Kothu</strong>. Hand-packed fresh weekly with zero white sugar and zero preservatives.
               </p>
-
-              <div className="diwali-batch-urgency">
-                <div className="diwali-batch-meta">
-                  <span className="diwali-batch-name">
-                    <strong>December Batch:</strong> Home-made with love &amp; purity
-                  </span>
-                  <span className="diwali-batch-percent glowing-percent">
-                    Holiday Gifting Open ✨
-                  </span>
-                </div>
-                <div className="diwali-progress-bar glowing-progress" role="progressbar" aria-valuenow={78} aria-valuemin={0} aria-valuemax={100}>
-                  <div className="diwali-progress-fill" style={{ width: '78%' }}>
-                    <span className="progress-shimmer" aria-hidden="true"></span>
-                    <span className="progress-sparkle" aria-hidden="true">✨</span>
-                  </div>
-                </div>
-                <p className="diwali-batch-hint">
-                  Dispatched within 24 to 48 hours for family celebrations and New Year gatherings across India.
-                </p>
-              </div>
-
-              <div className="diwali-cta-group">
-                <a
-                  href={waLink(comboMsg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp diwali-primary-btn"
-                >
-                  <WhatsAppIcon size={18} color="#ffffff" />
+              <p>
+                <strong>December Batch:</strong> Home-made with love &amp; purity. Dispatched within 24 to 48 hours for family celebrations and New Year gatherings across India.
+              </p>
+              <div className="hamper__actions">
+                <a href={waLink(comboMsg)} target="_blank" rel="noopener noreferrer" className="btn btn--order">
+                  <WhatsAppIcon size={18} />
                   <span>Order Festive Gift Combo</span>
                 </a>
-                <a href="/diwali-sweets-karupatti/" className="diwali-story-link">
-                  <span>Read Heritage Sweets Story</span>
-                  <span aria-hidden="true">&rsaquo;</span>
-                </a>
+                <a href="/diwali-sweets-karupatti/" className="link">Read Heritage Sweets Story</a>
               </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        {/* Dedicated 2-Card Showcase for Athirasam & Munthiri Kothu */}
-        <div className="festive-sweets-grid">
-          {festiveProducts.map((p) => (
-            <ProductCard key={p.slug} p={p} />
-          ))}
+          {festiveProducts.map((p) => <ProductCard key={p.slug} p={p} />)}
         </div>
       </div>
     </section>

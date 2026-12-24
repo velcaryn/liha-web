@@ -50,7 +50,10 @@ export default function ShareButton({ url, title, tamil, text, phoneDisplay }) {
     // and a toast positioned relative to one of those never becomes
     // visible there.
     const rect = btnRef.current?.getBoundingClientRect();
-    if (rect) setToastPos({ top: rect.bottom + 8, right: window.innerWidth - rect.right });
+    // Kept 8px inside the screen: beside a button on the left half of a
+    // phone, a right-aligned toast would otherwise start off the edge.
+    const room = window.innerWidth - 112;
+    if (rect) setToastPos({ top: rect.bottom + 8, right: Math.max(8, Math.min(window.innerWidth - rect.right, room)) });
     setToast(true);
     clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => setToast(false), 2200);
@@ -121,81 +124,14 @@ export default function ShareButton({ url, title, tamil, text, phoneDisplay }) {
         <Share2 size={18} aria-hidden="true" />
       </button>
 
-      <span
-        className={`share-toast${toast ? ' is-visible' : ''}`}
-        style={toastPos ? { top: `${toastPos.top}px`, right: `${toastPos.right}px` } : undefined}
-        role="status"
-        aria-live="polite"
-      >
-        Link copied
+      {/* The region is always here and its text comes and goes: that is what
+          makes a screen reader say it, and only when something was copied. */}
+      <span role="status">
+        {toast && <span className="share-toast" style={toastPos}>Link copied</span>}
       </span>
 
       {/* Off-screen input used only by the legacy execCommand('copy') path. */}
       <input ref={inputRef} type="text" readOnly hidden className="share-legacy-input" />
-
-      <style>{`
-        .share-btn-wrap {
-          position: absolute;
-          top: 0.85rem;
-          right: 0.85rem;
-          z-index: 5;
-        }
-        .share-btn {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 44px;
-          height: 44px;
-          min-width: 48px;
-          min-height: 48px;
-          border-radius: 50%;
-          border: none;
-          background: rgba(255, 248, 246, 0.92);
-          color: var(--primary);
-          box-shadow: 0 4px 14px rgba(50, 23, 13, 0.18);
-          cursor: pointer;
-          touch-action: manipulation;
-          -webkit-tap-highlight-color: transparent;
-          transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-        }
-        @media (hover: hover) and (pointer: fine) {
-          .share-btn:hover {
-            background: var(--bg-container-lowest);
-          }
-        }
-        .share-btn:active {
-          transform: scale(0.92);
-        }
-
-        .share-toast {
-          /* Fixed to the viewport and positioned from the button's own
-             rect in JS (see showToast), not from a CSS ancestor: this
-             component sits inside containers that clip overflow for
-             their own layout reasons, and an absolutely-positioned toast
-             would render invisible inside one of those. */
-          position: fixed;
-          z-index: 9999;
-          background: var(--primary);
-          color: var(--on-primary);
-          font-size: 0.8rem;
-          font-weight: 600;
-          padding: 0.45rem 0.8rem;
-          border-radius: var(--radius-sm);
-          white-space: nowrap;
-          opacity: 0;
-          transform: translateY(-4px);
-          pointer-events: none;
-          transition: opacity 0.2s ease, transform 0.2s ease;
-          box-shadow: var(--soil-shadow);
-        }
-        .share-toast.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .share-btn, .share-toast { transition: none; }
-        }
-      `}</style>
     </div>
   );
 }

@@ -1,9 +1,12 @@
 import React, { useEffect } from 'react';
-import { brand, contact, products, waLink, waOrder } from '../config/site';
+import { brand, contact, products, waLink } from '../config/site';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import MobileNav from './MobileNav';
 import WhatsAppIcon from './WhatsAppIcon';
+import Crumbs from './Crumbs';
+import NameTile from './NameTile';
+import ProductStrip from './ProductStrip';
 import SkeletonImage from './SkeletonImage';
 import ShareButton from './ShareButton';
 import DiwaliBanner from './DiwaliBanner';
@@ -31,7 +34,6 @@ export default function ChukkuCoffeeBlog({ onOpenPolicy }) {
   const ogImage = `${brand.domain}/images/og/chukku-karupatti-coffee.jpg?v=${__BUILD_ID__}`;
 
   const chukkuProduct = products.find((p) => p.slug === 'chukku-karupatti') || products[2];
-  const otherProducts = products.filter((p) => p.slug !== 'chukku-karupatti');
 
   useEffect(() => {
     document.title = `${title} | ${brand.name}`;
@@ -182,44 +184,35 @@ export default function ChukkuCoffeeBlog({ onOpenPolicy }) {
 
   return (
     <>
+      <a href="#main" className="skip">Skip to content</a>
       <DiwaliBanner />
       <Navbar />
-      <main className="blog-page">
-        <div className="container">
-          {/* Breadcrumb */}
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="/#heritage">Stories</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Chukku Karupatti Coffee</span>
-          </nav>
-
-          {/* Article Header */}
-          <header className="blog-header">
-            <div className="blog-header-meta">
-              <span className="badge-pill badge-green">☕ Cozy Winter Ritual &amp; Recipe</span>
-              <span className="blog-read-time">4 min read &bull; December Edition</span>
+      <main id="main">
+        <header className="story-top story-top--coffee on-dark">
+          <div className="wrap story-top__grid">
+            <div className="story-top__text">
+              <Crumbs trail={[['Stories', '/#heritage'], ['Chukku Karupatti Coffee']]} />
+              <h1>
+                Chukku Karupatti Coffee: The Cozy Winter Drink to Beat the Chill &amp; Refresh Your Body
+              </h1>
+              <p className="story-top__lead">
+                When misty December mornings roll in and evening winds turn crisp, nothing revives the body quite like a steaming glass of dry ginger and black pepper palm jaggery coffee. Rooted in Tamil classical heritage and ready in 8 minutes.
+              </p>
+              <p className="story-top__meta">Cozy Winter Ritual &amp; Recipe, 4 min read, December Edition</p>
             </div>
-            <h1 className="blog-title">
-              Chukku Karupatti Coffee: The Cozy Winter Drink to Beat the Chill &amp; Refresh Your Body
-            </h1>
-            <p className="blog-lead">
-              When misty December mornings roll in and evening winds turn crisp, nothing revives the body quite like a steaming glass of dry ginger and black pepper palm jaggery coffee. Rooted in Tamil classical heritage and ready in 8 minutes.
-            </p>
-          </header>
-
-          {/* User-Uploaded Cozy Homemade Coffee Hero Photography */}
-          <figure className="blog-hero-media">
-            <SkeletonImage
-              src="/images/chukku-karupatti-coffee.webp"
-              alt="Steaming clear glass mugs of black Chukku Karupatti decoction and creamy milk Karupatti coffee on a wooden tray"
-              width={683}
-              height={1024}
-              className="blog-hero-img blog-hero-img--coffee"
-              loading="eager"
-              decoding="async"
-            />
+            <figure className="story-top__photo">
+              <SkeletonImage
+                src="/images/chukku-karupatti-coffee.webp"
+                alt="Steaming clear glass mugs of black Chukku Karupatti decoction and creamy milk Karupatti coffee on a wooden tray"
+                width={683}
+                height={1024}
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption>
+                Two ways to beat the December chill: classic dark Chukku Karupatti brew (front) and velvety warm milk Karupatti coffee (back).
+              </figcaption>
+            </figure>
             <ShareButton
               url={url}
               title={title}
@@ -227,242 +220,169 @@ export default function ChukkuCoffeeBlog({ onOpenPolicy }) {
               text={description}
               phoneDisplay={contact.phoneDisplay}
             />
-            <figcaption className="blog-figcaption">
-              Two ways to beat the December chill: classic dark Chukku Karupatti brew (front) and velvety warm milk Karupatti coffee (back).
-            </figcaption>
-          </figure>
+          </div>
+        </header>
 
-          {/* Quick Key Takeaways for Readers & AI Answer Engines (GEO) */}
-          <aside className="blog-geo-summary soil-card" aria-label="Quick recipe summary">
-            <div className="blog-geo-title">Quick Facts: Winter Chukku Karupatti Brew</div>
-            <div className="blog-geo-grid">
-              <div>
-                <strong>Brew Time:</strong> 8 mins (2 min prep, 6 min simmer)
-              </div>
-              <div>
-                <strong>Key Botanicals:</strong> Palmyra nectar, Sukku (dry ginger), black pepper
-              </div>
-              <div>
-                <strong>Best Enjoyed:</strong> Misty December mornings &amp; chilly evenings
-              </div>
-              <div>
-                <strong>Sugar Profile:</strong> 100% unrefined Karupatti, zero white sugar
-              </div>
-            </div>
-          </aside>
+        {/* Key takeaways for readers in a hurry, and for AI answer engines. */}
+        <aside className="facts" aria-labelledby="facts-title">
+          <div className="wrap">
+            <h2 id="facts-title">Quick Facts: Winter Chukku Karupatti Brew</h2>
+            <dl>
+              <div><dt>Brew Time</dt><dd>8 mins (2 min prep, 6 min simmer)</dd></div>
+              <div><dt>Key Botanicals</dt><dd>Palmyra nectar, Sukku (dry ginger), black pepper</dd></div>
+              <div><dt>Best Enjoyed</dt><dd>Misty December mornings &amp; chilly evenings</dd></div>
+              <div><dt>Sugar Profile</dt><dd>100% unrefined Karupatti, zero white sugar</dd></div>
+            </dl>
+          </div>
+        </aside>
 
-          {/* Article Prose Body */}
-          <article className="blog-prose">
-            <section className="blog-section">
-              <h2>1. Why December Calls for a Steaming Cup of Chukku Karupatti</h2>
+        <article className="story">
+          <section className="wrap story__part">
+            <h2>1. Why December Calls for a Steaming Cup of Chukku Karupatti</h2>
+            <div className="prose">
               <p>
                 As the final month of the year settles over South India, cool rains give way to crisp <em>Margazhi</em> mornings, and evenings carry just enough chill to make you reach for warmth. Rather than relying on heavy refined sugar beverages that leave the body sluggish, traditional households return to the timeless warmth of <strong>Chukku Karupatti Coffee</strong>.
               </p>
               <p>
                 Each sip marries the smoky, mineral-rich caramel of wood-fired Palmyra palm jaggery with the gentle heat of aged dry ginger (<em>chukku</em>) and cracked black pepper. It clears winter heaviness, warms chilled hands, refreshes a tired mind during busy year-end weeks, and supports natural seasonal wellness without an artificial sugar crash.
               </p>
-            </section>
+            </div>
+          </section>
 
-            {/* Tamil Literature Section */}
-            <section className="blog-section">
+          <section>
+            <div className="wrap story__part">
               <h2>2. Wisdom Echoed in Classical Tamil Literature</h2>
-              <p>
-                Long before modern wellness blogs celebrated ginger shots, ancient Tamil poets and Siddha scholars documented the warming synergy of kitchen spices during cold months.
-              </p>
-
-              <blockquote className="blog-tamil-quote soil-card">
-                <p className="quote-tamil" lang="ta">
-                  &ldquo;சுக்குக்கு மிஞ்சிய மருந்துமில்லை,<br />
-                  சுப்பிரமணியருக்கு மிஞ்சிய தெய்வமுமில்லை&rdquo;
+              <div className="prose">
+                <p>
+                  Long before modern wellness blogs celebrated ginger shots, ancient Tamil poets and Siddha scholars documented the warming synergy of kitchen spices during cold months.
                 </p>
-                <p className="quote-translit">
-                  Sukku-kku minjiya marundhum illai &bull; Classical Tamil Proverb
-                </p>
-                <p className="quote-meaning">
-                  Meaning: Among everyday kitchen botanicals that protect the body through cold and monsoon seasons, nothing surpasses well-dried ginger (Sukku).
-                </p>
-              </blockquote>
-
-              <p>
-                In the classical Tamil anthology <em>Pathinenkilkanakku</em> (பதினெண்கீழ்க்கணக்கு), the renowned ethical work <strong lang="ta">திரிகடுகம் (Thirikadugam)</strong> composed by poet <strong>Nallathanar (நல்லாதனார்)</strong> draws its very name from three traditional warming spices: <strong>Sukku (சுக்கு - Dry Ginger)</strong>, <strong>Milagu (மிளகு - Black Pepper)</strong>, and <strong>Thippili (திப்பிலி)</strong>. Just as the poem&apos;s three lines cure confusion of the mind, these three roots were prized across Tamil Sangam households for clearing congestion and balancing warmth during <em>Koothir Kalam</em> (கூதிர் காலம்) and <em>Munpani</em> (முன்பனி), the cool early-winter season described vividly in Sangam literature like <em>Nedunalvadai</em> (நெடுநல்வாடை).
-              </p>
-              <p>
-                Folding powdered dry ginger and pepper directly into molten Palmyra nectar creates <strong lang="ta">சுக்கு கருப்பட்டி (Chukku Karupatti)</strong>: keeping that ancient three-spice warmth ready to dissolve into hot water in minutes.
-              </p>
-            </section>
-
-            {/* Cozy Recipe Card */}
-            <section className="blog-section" id="recipe">
-              <h2>3. The Cozy Winter Recipe (Two Ways to Brew)</h2>
-              <div className="blog-recipe-card soil-card">
-                <div className="blog-recipe-header">
-                  <span className="badge-pill badge-orange">Serves 2 Mugs &bull; 8 Minutes</span>
-                  <h3 className="blog-recipe-heading">Homemade Chukku Karupatti Coffee (Sukku Kaapi)</h3>
-                </div>
-
-                <div className="blog-recipe-cols">
-                  <div>
-                    <h4>Ingredients</h4>
-                    <ul>
-                      <li><strong>2 tbsp crushed</strong> <a href="/chukku-karupatti/" className="blog-inline-link">Liha Chukku Karupatti</a> (dry ginger &amp; pepper palm jaggery)</li>
-                      <li><strong>2 cups</strong> filtered water</li>
-                      <li><strong>2 pods</strong> lightly crushed green cardamom</li>
-                      <li><strong>3 to 4 leaves</strong> fresh tulsi (optional, great for cold evenings)</li>
-                      <li><strong>1/2 cup hot boiled milk</strong> (only if making the creamy milk variation)</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4>Step-by-Step Method</h4>
-                    <ol className="blog-steps-list">
-                      <li>
-                        <strong>Simmer the aromatics:</strong> Bring the water, crushed cardamom, and tulsi leaves to a gentle boil for 3 minutes until aromatic.
-                      </li>
-                      <li>
-                        <strong>Melt the Chukku Karupatti:</strong> Drop in the crushed Chukku Karupatti cubes and simmer for 2 more minutes, stirring until every crystal dissolves into a rich mahogany decoction.
-                      </li>
-                      <li>
-                        <strong>Pour Option A (Pure Dark Brew):</strong> Strain straight into clear glass mugs and sip hot while the ginger-pepper steam clears the evening chill.
-                      </li>
-                      <li>
-                        <strong>Pour Option B (Creamy Milk Cup):</strong> Take the brewed decoction completely <strong>off the stove</strong>, let it settle 30 seconds, then gently stir in hot pre-boiled milk. Mixing off-flame preserves silky smoothness with zero curdling.
-                      </li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Stock Chukku Karupatti Product Spotlight inside the Blog */}
-            <section className="blog-section">
-              <h2>4. The Secret Ingredient: Authentic Wood-Fired Chukku Karupatti</h2>
-              <div className="blog-ingredient-card soil-card">
-                <div className="blog-ingredient-media">
-                  <SkeletonImage
-                    src={chukkuProduct.img}
-                    alt={`${chukkuProduct.name} (${chukkuProduct.tamil}) bite-sized spiced palm jaggery cubes`}
-                    width={900}
-                    height={900}
-                    className="blog-ingredient-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="blog-ingredient-body">
-                  <span className="badge-pill badge-green">{chukkuProduct.badge.label}</span>
-                  <h3>{chukkuProduct.name} <span lang="ta">({chukkuProduct.tamil})</span></h3>
-                  <p>
-                    Instead of grinding raw ginger every foggy morning, Liha&apos;s artisans fold finely milled dry ginger and black pepper straight into boiling Palmyra nectar in iron vats and set them into convenient bite-sized cubes. Just drop one or two cubes into hot water or milk.
-                  </p>
-                  <div className="blog-ingredient-actions">
-                    <a
-                      href={waLink(chukkuOrderMsg)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-whatsapp"
-                    >
-                      <WhatsAppIcon size={18} color="#ffffff" />
-                      <span>Order Chukku Karupatti Now</span>
-                    </a>
-                    <a href="/chukku-karupatti/" className="btn btn-outline">
-                      View Product Details &rsaquo;
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Q&A Section for Reader Clarity & GEO */}
-            <section className="blog-section">
-              <h2>Common Winter Brewing Questions</h2>
-              <div className="blog-qa-list">
-                {BLOG_FAQS.map((item, idx) => (
-                  <div key={idx} className="blog-qa-item soil-card">
-                    <h3>{item.q}</h3>
-                    <p>{item.a}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Direct WhatsApp Order Callout */}
-            <div className="blog-order-card soil-card">
-              <div className="blog-order-header">
-                <span className="blog-order-lamp" aria-hidden="true">☕</span>
-                <div>
-                  <h3 className="blog-order-title">Stock Your Winter &amp; New Year Pantry Direct from Source</h3>
-                  <p className="blog-order-sub">
-                    Order fresh winter Chukku Karupatti along with pure wood-fired Karupatti or year-end festive sweets. Packed hygienically and dispatched across India in 24 to 48 hours.
-                  </p>
-                </div>
-              </div>
-
-              <div className="blog-order-actions">
-                <a
-                  href={waLink(chukkuOrderMsg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  <WhatsAppIcon size={19} color="#ffffff" />
-                  <span>Order on WhatsApp</span>
-                </a>
-                <a href="/#products" className="btn btn-secondary">
-                  Browse Full Pantry &rsaquo;
-                </a>
               </div>
             </div>
 
-            {/* Plugs to All Other Products */}
-            <section className="blog-other-products" aria-labelledby="blog-plugs-heading">
-              <h2 id="blog-plugs-heading" className="blog-plugs-title">
-                Pair Your Winter Brew with Pure Palm &amp; Festive Offerings
-              </h2>
-              <p className="blog-plugs-sub">
-                Customers ordering Chukku Karupatti for December mornings also add these handcrafted essentials from our kitchen:
-              </p>
-
-              <div className="blog-plugs-grid">
-                {otherProducts.map((p) => (
-                  <div key={p.slug} className="blog-plug-card soil-card">
-                    <a href={`/${p.slug}/`} className="blog-plug-link">
-                      <SkeletonImage
-                        src={p.img}
-                        alt={`${p.name} (${p.tamil})`}
-                        width={600}
-                        height={600}
-                        className="blog-plug-img"
-                        fill
-                        objectPosition={p.focus}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </a>
-                    <div className="blog-plug-body">
-                      <span className="blog-plug-tag">{p.subtitle}</span>
-                      <a href={`/${p.slug}/`} className="blog-plug-name">
-                        {p.name} <span lang="ta">({p.tamil})</span>
-                      </a>
-                      <div className="blog-plug-actions">
-                        <a
-                          href={waOrder(p.name)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="blog-plug-wa"
-                        >
-                          Order on WhatsApp
-                        </a>
-                        <a href={`/${p.slug}/`} className="blog-plug-read">
-                          Details &rsaquo;
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+            <figure className="saying on-dark">
+              <div className="wrap">
+                <blockquote lang="ta">
+                  <p>&ldquo;சுக்குக்கு மிஞ்சிய மருந்துமில்லை,<br />சுப்பிரமணியருக்கு மிஞ்சிய தெய்வமுமில்லை&rdquo;</p>
+                </blockquote>
+                <figcaption>
+                  <cite>Sukku-kku minjiya marundhum illai, Classical Tamil Proverb</cite>
+                  <p>
+                    Meaning: Among everyday kitchen botanicals that protect the body through cold and monsoon seasons, nothing surpasses well-dried ginger (Sukku).
+                  </p>
+                </figcaption>
               </div>
-            </section>
-          </article>
-        </div>
+            </figure>
+
+            <div className="wrap story__part">
+              <div className="prose">
+                <p>
+                  In the classical Tamil anthology <em>Pathinenkilkanakku</em> (பதினெண்கீழ்க்கணக்கு), the renowned ethical work <strong lang="ta">திரிகடுகம் (Thirikadugam)</strong> composed by poet <strong>Nallathanar (நல்லாதனார்)</strong> draws its very name from three traditional warming spices: <strong>Sukku (சுக்கு - Dry Ginger)</strong>, <strong>Milagu (மிளகு - Black Pepper)</strong>, and <strong>Thippili (திப்பிலி)</strong>. Just as the poem&apos;s three lines cure confusion of the mind, these three roots were prized across Tamil Sangam households for clearing congestion and balancing warmth during <em>Koothir Kalam</em> (கூதிர் காலம்) and <em>Munpani</em> (முன்பனி), the cool early-winter season described vividly in Sangam literature like <em>Nedunalvadai</em> (நெடுநல்வாடை).
+                </p>
+                <p>
+                  Folding powdered dry ginger and pepper directly into molten Palmyra nectar creates <strong lang="ta">சுக்கு கருப்பட்டி (Chukku Karupatti)</strong>: keeping that ancient three-spice warmth ready to dissolve into hot water in minutes.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="recipe" id="recipe">
+            <div className="wrap">
+              <h2>3. The Cozy Winter Recipe (Two Ways to Brew)</h2>
+              <div className="recipe__card">
+                <div className="recipe__top">
+                  <h3>Homemade Chukku Karupatti Coffee (Sukku Kaapi)</h3>
+                  <p>Serves 2 Mugs, 8 Minutes</p>
+                </div>
+                <div className="recipe__need">
+                  <h4>Ingredients</h4>
+                  <ul>
+                    <li><strong>2 tbsp crushed</strong> <a href="/chukku-karupatti/">Liha Chukku Karupatti</a> (dry ginger &amp; pepper palm jaggery)</li>
+                    <li><strong>2 cups</strong> filtered water</li>
+                    <li><strong>2 pods</strong> lightly crushed green cardamom</li>
+                    <li><strong>3 to 4 leaves</strong> fresh tulsi (optional, great for cold evenings)</li>
+                    <li><strong>1/2 cup hot boiled milk</strong> (only if making the creamy milk variation)</li>
+                  </ul>
+                </div>
+                <div className="recipe__do">
+                  <h4>Step-by-Step Method</h4>
+                  <ol>
+                    <li>
+                      <strong>Simmer the aromatics:</strong> Bring the water, crushed cardamom, and tulsi leaves to a gentle boil for 3 minutes until aromatic.
+                    </li>
+                    <li>
+                      <strong>Melt the Chukku Karupatti:</strong> Drop in the crushed Chukku Karupatti cubes and simmer for 2 more minutes, stirring until every crystal dissolves into a rich mahogany decoction.
+                    </li>
+                    <li>
+                      <strong>Pour Option A (Pure Dark Brew):</strong> Strain straight into clear glass mugs and sip hot while the ginger-pepper steam clears the evening chill.
+                    </li>
+                    <li>
+                      <strong>Pour Option B (Creamy Milk Cup):</strong> Take the brewed decoction completely <strong>off the stove</strong>, let it settle 30 seconds, then gently stir in hot pre-boiled milk. Mixing off-flame preserves silky smoothness with zero curdling.
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="wrap spice">
+            <h2>4. The Secret Ingredient: Authentic <span className="nobr">Wood-Fired</span> Chukku Karupatti</h2>
+            <div className="spice__cell">
+              <NameTile p={chukkuProduct} href="/chukku-karupatti/" sizes="(min-width: 760px) 40vw, 92vw" />
+              <div className="spice__text">
+                <h3>{chukkuProduct.name} <span lang="ta">({chukkuProduct.tamil})</span></h3>
+                <p className="spice__tag">{chukkuProduct.badge.label}</p>
+                <p>
+                  Instead of grinding raw ginger every foggy morning, Liha&apos;s artisans fold finely milled dry ginger and black pepper straight into boiling Palmyra nectar in iron vats and set them into convenient bite-sized cubes. Just drop one or two cubes into hot water or milk.
+                </p>
+                <a href={waLink(chukkuOrderMsg)} target="_blank" rel="noopener noreferrer" className="btn btn--order">
+                  <WhatsAppIcon size={18} />
+                  <span>Order Chukku Karupatti Now</span>
+                </a>
+                <a href="/chukku-karupatti/" className="link">View Product Details</a>
+              </div>
+            </div>
+          </section>
+
+          <section className="wrap story__part">
+            <h2>Common Winter Brewing Questions</h2>
+            <div className="asked">
+              {BLOG_FAQS.map((item) => (
+                <div key={item.q}>
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </article>
+
+        <section className="story-order on-dark" aria-labelledby="story-order-title">
+          <div className="wrap story-order__grid">
+            <div>
+              <h2 id="story-order-title">Stock Your Winter &amp; New Year Pantry Direct from Source</h2>
+              <p>
+                Order fresh winter Chukku Karupatti along with pure wood-fired Karupatti or <span className="nobr">year-end</span> festive sweets. Packed hygienically and dispatched across India in 24 to 48 hours.
+              </p>
+            </div>
+            <div className="story-order__do">
+              <a href={waLink(chukkuOrderMsg)} target="_blank" rel="noopener noreferrer" className="btn btn--order">
+                <WhatsAppIcon />
+                <span>Order on WhatsApp</span>
+              </a>
+              <a href="/#products" className="btn btn--line">Browse Full Pantry</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="section rest" aria-labelledby="pair-heading">
+          <div className="wrap">
+            <div className="head">
+              <h2 id="pair-heading">Pair Your Winter Brew with Pure Palm &amp; Festive Offerings</h2>
+              <p>Customers ordering Chukku Karupatti for December mornings also add these handcrafted essentials from our kitchen:</p>
+            </div>
+            <ProductStrip except="chukku-karupatti" order />
+          </div>
+        </section>
       </main>
 
       <Footer onOpenPolicy={onOpenPolicy} />

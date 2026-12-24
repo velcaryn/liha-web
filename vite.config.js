@@ -14,7 +14,11 @@ const BUILD_ID = (process.env.COMMIT_REF || `local-${Date.now()}`).slice(0, 8);
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // index.html names the home page's preview image, so it needs the same id.
+    { name: 'build-id-in-html', transformIndexHtml: (html) => html.replaceAll('__BUILD_ID__', BUILD_ID) },
+  ],
   define: {
     __BUILD_ID__: JSON.stringify(BUILD_ID),
   },

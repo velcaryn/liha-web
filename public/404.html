@@ -2,89 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/images/logo.webp" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0f4434" />
     <title>Page Not Found - Liha's Karupatti</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:wght@600;700&display=swap" rel="stylesheet" />
+    <!-- Same picture as src/components/NotFound.jsx. Stands on its own: it
+         must work even when the site's stylesheet or script does not. -->
     <style>
+      @font-face { font-family: 'Anek Tamil'; font-weight: 700; font-display: swap; src: url('/fonts/anek-tamil-700-latin.woff2') format('woff2'); }
+      @font-face { font-family: 'Mukta Malar'; font-weight: 400; font-display: swap; src: url('/fonts/mukta-malar-400-latin.woff2') format('woff2'); }
+      @font-face { font-family: 'Mukta Malar'; font-weight: 600; font-display: swap; src: url('/fonts/mukta-malar-600-latin.woff2') format('woff2'); }
+      :root { --leaf: #0f4434; --turmeric: #f4b71e; --turmeric-deep: #e5a50d; --ink: #2b150b; --paper: #fcfdf6; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      body {
-        font-family: 'Be Vietnam Pro', -apple-system, sans-serif;
-        background-color: #fff8f6;
-        color: #231a17;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 1.5rem;
-        text-align: center;
-      }
-      .card {
-        background: #ffffff;
-        border: 1px solid #d5c3bd;
-        border-radius: 20px;
-        padding: 3rem 2rem;
-        max-width: 480px;
-        width: 100%;
-        box-shadow: 0 10px 30px rgba(50, 23, 13, 0.08);
-      }
-      .logo {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        margin-bottom: 1.25rem;
-        border: 2px solid #4b2c20;
-      }
-      .code {
-        font-family: 'Literata', serif;
-        font-size: 3.5rem;
-        font-weight: 700;
-        color: #32170d;
-        line-height: 1;
-        margin-bottom: 0.5rem;
-      }
-      h1 {
-        font-family: 'Literata', serif;
-        font-size: 1.5rem;
-        color: #32170d;
-        margin-bottom: 0.75rem;
-      }
-      p {
-        color: #504440;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 2rem;
-      }
-      .btn {
-        display: inline-block;
-        background-color: #2d5a27;
-        color: #ffffff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.95rem;
-        padding: 0.85rem 1.8rem;
-        border-radius: 8px;
-        transition: background-color 0.2s, transform 0.2s;
-        box-shadow: 0 4px 14px rgba(45, 90, 39, 0.25);
-      }
-      .btn:hover {
-        background-color: #23471e;
-        transform: translateY(-2px);
-      }
-      .btn:active {
-        transform: scale(0.97);
-      }
+      body { display: grid; justify-items: center; align-content: center; min-height: 100vh; min-height: 100svh; padding: 2rem 1.25rem 3rem; background: var(--leaf); color: var(--paper); font: 400 1.0625rem/1.55 'Mukta Malar', sans-serif; text-align: center; }
+      .stage { width: min(100%, 30rem); container-type: inline-size; }
+      .code { font: 700 58cqi/0.95 'Anek Tamil', 'Arial Narrow', sans-serif; color: var(--turmeric); }
+      .bowl { display: block; position: relative; width: 84%; height: auto; margin: -15cqi auto 0; }
+      h1 { margin-top: 1rem; font: 700 clamp(2.375rem, 1.55rem + 3.4vw, 4.5rem)/1.02 'Anek Tamil', 'Arial Narrow', sans-serif; }
+      p.text { max-width: 34rem; margin: 0.75rem 0 1.5rem; }
+      a { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.375rem; border-radius: 5px; background: var(--turmeric); color: var(--ink); font-weight: 600; text-decoration: none; }
+      a:active { transform: translateY(1px); }
+      a:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+      @media (hover: hover) and (pointer: fine) { a:hover { background: var(--turmeric-deep); } }
     </style>
   </head>
   <body>
-    <div class="card">
-      <img src="/images/logo.webp" alt="Liha's Karupatti" class="logo" />
-      <div class="code">404</div>
-      <h1>Page Not Found</h1>
-      <p>The page you are looking for has moved or does not exist. Explore our pure, authentic Palmyra palm offerings on our homepage.</p>
-      <a href="/" class="btn">Return to Homepage</a>
+    <div class="stage">
+      <p class="code" aria-hidden="true">404</p>
+      <img class="bowl" src="/images/cutouts/karupatti-560.webp" alt="" width="822" height="550" />
     </div>
+    <h1>Page Not Found</h1>
+    <p class="text">The page you are looking for has moved or does not exist. Explore our pure, authentic Palmyra palm offerings on our homepage.</p>
+    <a href="/">Return to Homepage</a>
   </body>
 </html>

@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { waLink } from '../config/site';
-import { ChevronDown, HelpCircle } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
-
 
 // Exported as the single source of truth for FAQ content. The FAQPage
 // JSON-LD in index.html is generated from this array by
@@ -36,255 +34,46 @@ export const faqs = [
   }
 ];
 
+// Native <details>: it opens with a tap, Enter or Space, works before any
+// script arrives, and the shared name lets only one stay open. The answers
+// are always in the HTML, which matters: GPTBot, PerplexityBot and Google's
+// AI Overviews fetchers do not click anything open, so an answer that only
+// exists after a click is one nobody can cite.
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const toggleFAQ = (index) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
   return (
-    <section id="faq" className="faq-section">
-      <div className="container">
-        <div className="faq-header">
-          <span className="badge-pill badge-green">
-            <HelpCircle size={14} aria-hidden="true" />
-            Common Questions
-          </span>
-          <h2 className="faq-title">Frequently Asked Questions</h2>
-          <p className="faq-subtitle">
-            Everything you need to know about our pure Palmyra palm products, storage, and pan-India delivery.
-          </p>
-        </div>
-
-        <div className="faq-list">
-          {faqs.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className={`soil-card faq-item ${isOpen ? 'is-open' : ''}`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(idx)}
-                  className="faq-question-btn"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${idx}`}
-                  id={`faq-trigger-${idx}`}
-                >
-                  <span className="faq-question-text">{item.question}</span>
-                  <span className={`faq-chevron ${isOpen ? 'rotate' : ''}`}>
-                    <ChevronDown size={20} aria-hidden="true" />
-                  </span>
-                </button>
-
-                {/* Always rendered, collapsed with CSS rather than removed
-                    from the DOM. Answers that only exist after a click are
-                    invisible to crawlers: GPTBot, PerplexityBot and Google's
-                    AI Overviews fetchers do not expand accordions, so the
-                    page offered questions with no answers to cite. hidden
-                    keeps it out of the accessibility tree when closed. */}
-                {(
-                  <div
-                    className="faq-answer-wrap"
-                    id={`faq-answer-${idx}`}
-                    role="region"
-                    aria-labelledby={`faq-trigger-${idx}`}
-                    hidden={!isOpen}
-                  >
-                    <p className="faq-answer-text">{item.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Quick Help Box */}
-        <div className="faq-help-box">
-          <div className="faq-help-content">
-            <div className="faq-help-title">Still have a question?</div>
-            <div className="faq-help-desc">Our team is happy to assist you directly on WhatsApp.</div>
+    <section id="faq" className="section faq">
+      <div className="wrap faq__grid">
+        <div className="faq__side">
+          <div className="head">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about our pure Palmyra palm products, storage, and pan-India delivery.</p>
           </div>
-          <a
-            href={waLink("Hi Liha Team, I have a question about your products")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-whatsapp faq-help-btn"
-          >
-            <WhatsAppIcon size={18} color="#ffffff" />
-            <span>Chat on WhatsApp</span>
-          </a>
+          <div className="faq__help">
+            <h3>Still have a question?</h3>
+            <p>Our team is happy to assist you directly on WhatsApp.</p>
+            <a
+              href={waLink('Hi Liha Team, I have a question about your products')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--line"
+            >
+              <WhatsAppIcon size={18} />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="faq__list">
+          {faqs.map((item) => (
+            <details key={item.question} name="faq">
+              <summary>
+                <h3>{item.question}</h3>
+              </summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
         </div>
       </div>
-
-      <style>{`
-        .faq-section {
-          padding: 3.5rem 0 4rem 0;
-          background: var(--bg-surface);
-        }
-        .faq-header {
-          text-align: center;
-          max-width: 680px;
-          margin: 0 auto 2.5rem;
-        }
-        .faq-title {
-          font-size: clamp(1.8rem, 4vw, 2.7rem);
-          margin-top: 0.75rem;
-          margin-bottom: 0.5rem;
-        }
-        .faq-subtitle {
-          color: var(--text-variant);
-          font-size: 0.95rem;
-          line-height: 1.6;
-        }
-
-        .faq-list {
-          display: flex;
-          flex-direction: column;
-          gap: 0.85rem;
-          max-width: 820px;
-          margin: 0 auto;
-        }
-
-        .faq-item {
-          background: var(--bg-container-lowest);
-          border: 1px solid var(--outline-variant);
-          border-radius: var(--radius-md);
-          overflow: hidden;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .faq-item.is-open {
-          border-color: var(--primary-container);
-          box-shadow: var(--soil-shadow);
-        }
-
-        .faq-question-btn {
-          width: 100%;
-          min-height: 56px;
-          padding: 1rem 1.25rem;
-          background: transparent;
-          border: none;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
-          text-align: left;
-          cursor: pointer;
-          font-family: var(--font-sans);
-          touch-action: manipulation;
-          -webkit-tap-highlight-color: transparent;
-        }
-
-        .faq-question-btn:active {
-          background: var(--bg-container-low);
-        }
-
-        .faq-question-text {
-          font-size: 0.98rem;
-          font-weight: 600;
-          color: var(--primary);
-          line-height: 1.4;
-        }
-
-        .faq-chevron {
-          width: 28px;
-          height: 28px;
-          border-radius: 50%;
-          background: var(--bg-container-low);
-          color: var(--secondary);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .faq-chevron.rotate {
-          transform: rotate(180deg);
-          background: var(--secondary-container);
-          color: var(--on-secondary-container);
-        }
-
-        .faq-answer-wrap {
-          padding: 0 1.25rem 1.25rem 1.25rem;
-          animation: faqFadeIn 0.2s ease-out;
-        }
-
-        .faq-answer-text {
-          color: var(--text-variant);
-          font-size: 0.92rem;
-          line-height: 1.65;
-          padding-top: 0.25rem;
-          border-top: 1px dashed var(--outline-variant);
-        }
-
-        @keyframes faqFadeIn {
-          from { opacity: 0; transform: translateY(-4px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Help Box */
-        .faq-help-box {
-          max-width: 820px;
-          margin: 2.5rem auto 0 auto;
-          background: var(--bg-container-low);
-          border: 1px solid var(--outline-variant);
-          border-radius: var(--radius-lg);
-          padding: 1.25rem 1.5rem;
-          display: flex;
-          flex-direction: column;
-          gap: 1rem;
-          align-items: center;
-          text-align: center;
-        }
-
-        .faq-help-title {
-          font-size: 1.05rem;
-          font-weight: 700;
-          color: var(--primary);
-        }
-
-        .faq-help-desc {
-          font-size: 0.85rem;
-          color: var(--text-muted);
-          margin-top: 0.15rem;
-        }
-
-        .faq-help-btn {
-          width: 100%;
-          max-width: 240px;
-          min-height: 46px !important;
-          padding: 0.65rem 1.25rem !important;
-          font-size: 0.9rem !important;
-        }
-
-        @media (min-width: 768px) {
-          .faq-section {
-            padding: 5rem 0;
-          }
-          .faq-question-text {
-            font-size: 1.05rem;
-          }
-          .faq-answer-wrap {
-            padding: 0 1.5rem 1.5rem 1.5rem;
-          }
-          .faq-question-btn {
-            padding: 1.25rem 1.5rem;
-          }
-          .faq-help-box {
-            flex-direction: row;
-            justify-content: space-between;
-            text-align: left;
-            padding: 1.5rem 2rem;
-          }
-          .faq-help-btn {
-            width: auto;
-          }
-        }
-      `}</style>
     </section>
   );
 }

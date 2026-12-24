@@ -4,7 +4,8 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import MobileNav from './MobileNav';
 import WhatsAppIcon from './WhatsAppIcon';
-import SkeletonImage from './SkeletonImage';
+import Crumbs from './Crumbs';
+import { Cutout } from './NameTile';
 import ShareButton from './ShareButton';
 import DiwaliBanner from './DiwaliBanner';
 
@@ -97,44 +98,31 @@ export default function DiwaliBlog({ onOpenPolicy }) {
 
   return (
     <>
+      <a href="#main" className="skip">Skip to content</a>
       <DiwaliBanner />
       <Navbar />
-      <main className="blog-page">
-        <div className="container">
-          {/* Breadcrumb */}
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="/#festive-sweets">Festive Sweets</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Tamil Heritage Sweets</span>
-          </nav>
-
-          {/* Article Header */}
-          <header className="blog-header">
-            <div className="blog-header-meta">
-              <span className="badge-pill badge-diwali">Festive &amp; Heritage Story</span>
-              <span className="blog-read-time">5 min read</span>
+      <main id="main">
+        <header className="story-top story-top--festive on-dark">
+          <div className="wrap story-top__grid">
+            <div className="story-top__text">
+              <Crumbs trail={[['Festive Sweets', '/#festive-sweets'], ['Tamil Heritage Sweets']]} />
+              <h1>
+                Traditional Tamil Festive Sweets: Handcrafted Athirasam, Kanyakumari Heritage &amp; Pure Unrefined Jaggery
+              </h1>
+              <p className="story-top__lead">
+                Long before industrial white sugar and artificial food colours took over festival kitchens, Tamil festive mornings smelled of roasting pulses, dry ginger, and molten traditional jaggery bubbling in wide iron pans.
+              </p>
+              <p className="story-top__meta">Festive &amp; Heritage Story, 5 min read</p>
             </div>
-            <h1 className="blog-title">
-              Traditional Tamil Festive Sweets: Handcrafted Athirasam, Kanyakumari Heritage &amp; Pure Unrefined Jaggery
-            </h1>
-            <p className="blog-lead">
-              Long before industrial white sugar and artificial food colours took over festival kitchens, Tamil festive mornings smelled of roasting pulses, dry ginger, and molten traditional jaggery bubbling in wide iron pans.
-            </p>
-          </header>
-
-          {/* Hero Banner Image */}
-          <div className="blog-hero-media">
-            <SkeletonImage
-              src="/images/diwali-collage.webp"
-              alt="Artisanal Tamil festive sweets platter with Athirasam and Munthiri Kothu"
-              width={1024}
-              height={1024}
-              className="blog-hero-img"
-              loading="eager"
-              decoding="async"
-            />
+            <div className="story-top__cutout">
+              <Cutout
+                slug="diwali-collage"
+                fallback="/images/diwali-collage.webp"
+                alt="Artisanal Tamil festive sweets platter with Athirasam and Munthiri Kothu"
+                sizes="(min-width: 900px) 42vw, 88vw"
+                eager
+              />
+            </div>
             <ShareButton
               url={url}
               title={title}
@@ -143,21 +131,24 @@ export default function DiwaliBlog({ onOpenPolicy }) {
               phoneDisplay={contact.phoneDisplay}
             />
           </div>
+        </header>
 
-          {/* Article Prose Body */}
-          <article className="blog-prose">
-            <section className="blog-section">
-              <h2>The Forgotten Morning of a Traditional Tamil Deepavali</h2>
+        <article className="wrap story">
+          <section className="story__part">
+            <h2>The Forgotten Morning of a Traditional Tamil Deepavali</h2>
+            <div className="prose">
               <p>
                 In Tamil homes across Thanjavur, Madurai, Tirunelveli and Kanyakumari, Deepavali has always been deeply rooted in the soil. The festival begins hours before sunrise with the ceremonial oil bath (Ganga Snanam), followed immediately by the warming spicy Deepavali Leghyam prepared with dry ginger, black pepper, and dark palm jaggery.
               </p>
               <p>
                 The first bite on the festive brass plate was never a confection loaded with chemically bleached refined sugar or synthetic essences. It was a piece of handcrafted Athirasam or a cluster of Munthiri Kothu, sweetened entirely with pure unrefined traditional jaggery.
               </p>
-            </section>
+            </div>
+          </section>
 
-            <section className="blog-section">
-              <h2>Athirasam: The Ancient Art of Aged Rice &amp; Pure Jaggery Caramel</h2>
+          <section className="story__part">
+            <h2>Athirasam: The Ancient Art of Aged Rice &amp; Pure Jaggery Caramel</h2>
+            <div className="prose">
               <p>
                 Athirasam is among the oldest recorded sweets in Tamil literature, mentioned in historic temple inscriptions from the Chola dynasty. Making an authentic Athirasam is an exercise in culinary mindfulness:
               </p>
@@ -172,10 +163,12 @@ export default function DiwaliBlog({ onOpenPolicy }) {
                   <strong>The Resting Period:</strong> The molten syrup is folded into the rice flour alongside ground cardamom and chukku. The dough is not fried immediately; it is sealed in earthen pots to ferment naturally for two to three days. This enzymatic breakdown gives Athirasam its signature tender texture and faint tang that balances the deep jaggery caramel.
                 </li>
               </ul>
-            </section>
+            </div>
+          </section>
 
-            <section className="blog-section">
-              <h2>Munthiri Kothu: The Heirloom Treasure of Kanyakumari</h2>
+          <section className="story__part">
+            <h2>Munthiri Kothu: The Heirloom Treasure of Kanyakumari</h2>
+            <div className="prose">
               <p>
                 Travel south toward the tip of the subcontinent where the Western Ghats kiss the sea, and Diwali brings forth a legendary delicacy: Munthiri Kothu. Originating in Kanyakumari and southern Tirunelveli, this unique sweet celebrates the agricultural wealth of dry-land pulses and coastal coconut groves.
               </p>
@@ -185,10 +178,12 @@ export default function DiwaliBlog({ onOpenPolicy }) {
               <p>
                 The clusters are then dipped into a delicate rice-flour and turmeric batter and fried briefly in pure oil. The result is a sweet like no other: a crisp, golden protective shell enclosing an earthy, nutty, melt-in-the-mouth heart of roasted moong and wholesome jaggery. Because every ingredient is thoroughly roasted and bound in dense unrefined sugar, Munthiri Kothu naturally stays fresh and crisp for up to a month without refrigeration or artificial additives.
               </p>
-            </section>
+            </div>
+          </section>
 
-            <section className="blog-section">
-              <h2>Why Pure Traditional Sweeteners Beat Industrial White Sugar This Festive Season</h2>
+          <section className="story__part">
+            <h2>Why Pure Traditional Sweeteners Beat Industrial White Sugar This Festive Season</h2>
+            <div className="prose">
               <p>
                 Industrial white sugar is a chemically stripped substance, bleached with sulfur dioxide and devoid of all nutrients. When consumed in festive quantities, it produces aggressive blood sugar spikes followed by fatigue.
               </p>
@@ -206,40 +201,28 @@ export default function DiwaliBlog({ onOpenPolicy }) {
                   <strong>Wholesome Festive Indulgence:</strong> Delivers authentic satisfying flavour and sustained energy rather than a harsh industrial sugar crash.
                 </li>
               </ul>
-            </section>
-
-            {/* Interactive WhatsApp Order Callout */}
-            <div className="blog-order-card soil-card">
-              <div className="blog-order-header">
-                <span className="blog-order-lamp" aria-hidden="true">🎁</span>
-                <div>
-                  <h3 className="blog-order-title">Order Fresh Heritage Sweets for December &amp; New Year 2027</h3>
-                  <p className="blog-order-sub">
-                    Fresh kitchen batches prepared in limited pans with pure traditional jaggery. Packed hygienically and shipped directly to your doorstep across India.
-                  </p>
-                </div>
-              </div>
-
-              <div className="blog-order-actions">
-                <a
-                  href={waLink(festiveOrderMsg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  <WhatsAppIcon size={19} color="#ffffff" />
-                  <span>Order Festive Sweets on WhatsApp</span>
-                </a>
-                <a href="/#festive-sweets" className="btn btn-secondary">
-                  View Festive Sweets &rsaquo;
-                </a>
-                <a href="/chukku-karupatti-coffee/" className="diwali-story-link">
-                  ☕ Read: Cozy Winter Chukku Coffee Recipe &rsaquo;
-                </a>
-              </div>
             </div>
-          </article>
-        </div>
+          </section>
+        </article>
+
+        <section className="story-order on-dark" aria-labelledby="story-order-title">
+          <div className="wrap story-order__grid">
+            <div>
+              <h2 id="story-order-title">Order Fresh Heritage Sweets for December &amp; New Year 2027</h2>
+              <p>
+                Fresh kitchen batches prepared in limited pans with pure traditional jaggery. Packed hygienically and shipped directly to your doorstep across India.
+              </p>
+            </div>
+            <div className="story-order__do">
+              <a href={waLink(festiveOrderMsg)} target="_blank" rel="noopener noreferrer" className="btn btn--order">
+                <WhatsAppIcon />
+                <span>Order Festive Sweets on WhatsApp</span>
+              </a>
+              <a href="/#festive-sweets" className="btn btn--line">View Festive Sweets</a>
+              <a href="/chukku-karupatti-coffee/" className="link">Read: Cozy Winter Chukku Coffee Recipe</a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer onOpenPolicy={onOpenPolicy} />

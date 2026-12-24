@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { waLink, products } from './config/site';
+import { products } from './config/site';
 import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import TrustBadges from './components/TrustBadges';
 import StatsStrip from './components/StatsStrip';
 import Products from './components/Products';
 import CarouselGallery from './components/CarouselGallery';
@@ -18,7 +17,7 @@ import PolicyModal from './components/PolicyModal';
 import NotFound from './components/NotFound';
 import ProductPage from './components/ProductPage';
 import RouteLoader from './components/RouteLoader';
-import WhatsAppIcon from './components/WhatsAppIcon';
+import FloatOrder from './components/FloatOrder';
 import DiwaliBanner from './components/DiwaliBanner';
 import FestiveSweets from './components/FestiveSweets';
 import DiwaliBlog from './components/DiwaliBlog';
@@ -48,7 +47,9 @@ export default function App() {
 
       const element = document.getElementById(targetId);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Smooth or instant is decided by scroll-behavior in index.css, which
+        // already respects a reduced-motion setting.
+        element.scrollIntoView({ block: 'start' });
       }
     };
 
@@ -111,58 +112,38 @@ export default function App() {
       {/* .app-shell must never carry transform, filter, backdrop-filter,
           perspective, contain:paint or will-change:transform. Any of those
           make it the containing block for position:fixed descendants and
-          unpin the mobile dock. Height uses 100dvh (small-viewport aware on
-          iOS) with a 100vh fallback for older browsers. */}
-      <div className="app-shell" style={{ position: 'relative', background: 'var(--bg-surface)' }}>
-        {/* Top Seasonal Announcement Banner */}
+          unpin the mobile dock. */}
+      <div className="app-shell">
+        {/* First in the page, so it is the first thing Tab reaches. */}
+        <a href="#main" className="skip">Skip to content</a>
         <DiwaliBanner />
-
-        {/* Top Header: Desktop Full Navbar & Mobile Animated CardNav */}
         <Navbar />
 
-        {/* Main Content */}
-        <main>
+        <main id="main">
           <Hero />
-          <TrustBadges />
-          <StatsStrip />
           <Products />
           <FestiveSweets />
+          <StatsStrip />
+          <HeritageStory />
           <CarouselGallery />
           <HealthBenefits />
-          <HeritageStory />
           <FAQ />
           <ContactSection />
+          <InstagramFeed />
         </main>
 
-        {/* Instagram Social Proof - above footer */}
-        <InstagramFeed />
-
-        {/* Footer with Policy Modal Triggers */}
         <Footer onOpenPolicy={(key) => setActivePolicy(key)} />
 
-        {/* Policy Modal Dialog */}
         <PolicyModal
           policyKey={activePolicy}
           onClose={() => setActivePolicy(null)}
         />
 
-        {/* Mobile Sticky Navigation with Center Projected WhatsApp Order Button */}
         <MobileNav />
 
-        {/* Desktop Floating WhatsApp Quick Button */}
-        <a
-          href={waLink("Hi Liha's Karupatti team, I would like to enquire about ordering pure palm jaggery")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="floating-whatsapp"
-          title="Chat on WhatsApp"
-        >
-          <WhatsAppIcon size={22} color="#ffffff" />
-          <span>Order on WhatsApp</span>
-        </a>
+        <FloatOrder />
 
         <RouteLoader />
-
       </div>
     </ErrorBoundary>
   );

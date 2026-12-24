@@ -1,8 +1,12 @@
 import React, { useEffect } from 'react';
-import { products, productPages, brand, contact, trustBadges, waLink } from '../config/site';
+import { products, productPages, brand, contact, season, waLink } from '../config/site';
+import useSeason from '../hooks/useSeason';
 import WhatsAppIcon from './WhatsAppIcon';
 import ShareButton from './ShareButton';
-import SkeletonImage from './SkeletonImage';
+import NameTile from './NameTile';
+import ProductStrip from './ProductStrip';
+import TrustBadges from './TrustBadges';
+import Crumbs from './Crumbs';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import MobileNav from './MobileNav';
@@ -18,14 +22,15 @@ import DiwaliBanner from './DiwaliBanner';
  * config/site.js, its own title and description, its own Product schema,
  * and its own share preview image (see scripts/og-images.mjs).
  *
- * Laid out as a proper product detail page rather than an article: image
- * and buy panel side by side up top, the long-form copy broken into scan-
- * able cards below, then a route to the rest of the catalogue. See
- * src/index.css for the .product-page-* rules this renders with.
+ * Opens on the same tile the product has on the home page, at full size: the
+ * product in front of its own Tamil name on its own colour, with everything
+ * needed to order beside it. The long-form copy follows, then the rest of the
+ * catalogue. Styles are in src/styles/product.css.
  */
 export default function ProductPage({ slug, onOpenPolicy }) {
   const product = products.find((p) => p.slug === slug);
   const page = productPages[slug];
+  const { phase } = useSeason();
 
   // Per-route head tags. Without a distinct title, description and canonical
   // per URL, these pages compete with the home page instead of ranking on
@@ -147,155 +152,86 @@ export default function ProductPage({ slug, onOpenPolicy }) {
 
   const orderMessage = `Hi ${brand.name} team, I would like to order ${product.name} (${product.tamil})`;
   const shareUrl = `${brand.domain}/${slug}/`;
-  const otherProducts = products.filter((p) => p.slug !== slug);
 
   return (
     <>
+      <a href="#main" className="skip">Skip to content</a>
       <DiwaliBanner />
       <Navbar />
-      <main className="pdp">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{product.name}</span>
-          </nav>
-
-          {/* ---- Hero: image + buy panel side by side on desktop ---- */}
-          <div className="pdp-hero">
-            <div className="pdp-media">
-              <SkeletonImage
-                src={product.img}
-                alt={`${product.name} (${product.tamil}) from ${brand.name}`}
-                width={900}
-                height={900}
-                className="pdp-img"
-                loading="eager"
-                decoding="async"
-              />
-              <ShareButton
-                url={shareUrl}
-                title={product.name}
-                tamil={product.tamil}
-                text={product.subtitle}
-                phoneDisplay={contact.phoneDisplay}
-              />
-            </div>
-
-            <div className="pdp-details">
-              <span className={`badge-pill ${product.badge.className}`}>{product.badge.label}</span>
-              <h1 className="pdp-title">{product.name}</h1>
-              <p className="pdp-tamil" lang="ta">{product.tamil}</p>
-              <p className="pdp-subtitle">{product.subtitle}</p>
-
-              <a
-                href={waLink(orderMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-whatsapp pdp-order-btn"
-              >
-                <WhatsAppIcon size={19} color="#ffffff" />
-                <span>Order on WhatsApp</span>
-              </a>
-              <p className="pdp-order-note">Ships across India. Price confirmed on WhatsApp.</p>
-
-              {product.category === 'festive' && (
-                <div className="diwali-urgency-box">
-                  <div className="diwali-urgency-header">
-                    <span className="diwali-flame-icon" aria-hidden="true">🎄</span>
-                    <span className="diwali-urgency-title">Festive &amp; Heritage Special &bull; Year-End Batch</span>
-                  </div>
-                  <div className="diwali-progress-bar glowing-progress" role="progressbar" aria-valuenow={78} aria-valuemin={0} aria-valuemax={100}>
-                    <div className="diwali-progress-fill" style={{ width: '78%' }}>
-                      <span className="progress-shimmer" aria-hidden="true"></span>
-                      <span className="progress-sparkle" aria-hidden="true">✨</span>
-                    </div>
-                  </div>
-                  <p className="diwali-urgency-note">
-                    <strong>Fresh December batch shipping now</strong> for Christmas gatherings &amp; New Year 2027 gifting. Crafted with pure traditional jaggery.
-                  </p>
-                </div>
-              )}
-
-              {product.recipeBlog && (
-                <div className="diwali-urgency-box">
-                  <div className="diwali-urgency-header">
-                    <span className="diwali-flame-icon" aria-hidden="true">☕</span>
-                    <span className="diwali-urgency-title">Cozy December Ritual</span>
-                  </div>
-                  <p className="diwali-urgency-note" style={{ marginBottom: '0.5rem' }}>
-                    Want to brew steaming winter dry-ginger Karupatti coffee at home in 8 minutes?
-                  </p>
-                  <a href={product.recipeBlog} className="product-learn-more" style={{ textAlign: 'left', marginTop: 0 }}>
-                    Read the Cozy Chukku Karupatti Coffee Recipe &rsaquo;
-                  </a>
-                </div>
-              )}
-
-              <p className="pdp-intro">{product.desc}</p>
-
-              <ul className="pdp-highlights">
-                {product.tags.map((tag) => (
-                  <li key={tag}>
-                    <span className="highlight-dot" aria-hidden="true">&bull;</span>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <main id="main">
+        <div className={`pdp tone-${product.tone}`}>
+          <div className="pdp__tile">
+            <NameTile p={product} sizes="(min-width: 900px) 46vw, 92vw" eager />
+            <ShareButton
+              url={shareUrl}
+              title={product.name}
+              tamil={product.tamil}
+              text={product.subtitle}
+              phoneDisplay={contact.phoneDisplay}
+            />
           </div>
 
-          {/* ---- Trust strip, same component used on the home page ---- */}
-          <div className="pdp-trust">
-            {trustBadges.map((item) => (
-              <div key={item.title} className="trust-item">
-                <div className="trust-icon-wrap">
-                  <img src={item.icon} alt={item.title} className="trust-icon-img" loading="lazy" decoding="async" />
-                </div>
-                <span className="trust-label">{item.title}</span>
+          <div className="pdp__text">
+            <Crumbs trail={[[product.name]]} />
+            <h1>{product.name}</h1>
+            <p className="pdp__sub"><span lang="ta">{product.tamil}</span> {product.subtitle}</p>
+
+            <a href={waLink(orderMessage)} target="_blank" rel="noopener noreferrer" className="btn btn--order">
+              <WhatsAppIcon />
+              <span>Order on WhatsApp</span>
+            </a>
+            <p className="pdp__note">Ships across India. Price confirmed on WhatsApp.</p>
+            <p className="pdp__desc">{product.desc}</p>
+
+            <ul className="pdp__tags">
+              <li>{product.badge.label}</li>
+              {product.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+
+            {product.category === 'festive' && phase === 'before' && (
+              <div className="pdp__aside">
+                <h2>{season.batchTitle}</h2>
+                <p><strong>{season.batchLead}</strong> {season.batchRest}</p>
               </div>
-            ))}
-          </div>
+            )}
 
-          {/* ---- Detail cards: how it is made, taste, use, storage ---- */}
-          <section className="pdp-info" aria-labelledby="pdp-info-heading">
-            <h2 id="pdp-info-heading" className="pdp-section-heading">{page.h1}</h2>
-            <div className="pdp-info-grid">
-              {page.sections.map((section) => (
-                <div key={section[0]} className="pdp-info-card">
-                  <h3>{section[0]}</h3>
-                  <p>{section[1]}</p>
+            {product.recipeBlog && (
+              <div className="pdp__aside">
+                <h2>Cozy December Ritual</h2>
+                <p>Want to brew steaming winter dry-ginger Karupatti coffee at home in 8 minutes?</p>
+                <a href={product.recipeBlog} className="link">Read the Cozy Chukku Karupatti Coffee Recipe</a>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <section className="section about" aria-labelledby="about-heading">
+          <div className="wrap about__grid">
+            <div className="about__side">
+              <h2 id="about-heading">{page.h1}</h2>
+              <p>{page.intro}</p>
+            </div>
+            <div className="about__parts">
+              {page.sections.map(([title, text]) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
                 </div>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* ---- Explore other products ---- */}
-          <section className="pdp-related" aria-labelledby="pdp-related-heading">
-            <h2 id="pdp-related-heading" className="pdp-section-heading">Explore our other products</h2>
-            <div className="pdp-related-grid">
-              {otherProducts.map((p) => (
-                <a key={p.slug} href={`/${p.slug}/`} className="pdp-related-card">
-                  <SkeletonImage
-                    src={p.img}
-                    alt={`${p.name} (${p.tamil})`}
-                    width={900}
-                    height={900}
-                    className="pdp-related-img"
-                    fill
-                    objectPosition={p.focus}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="pdp-related-body">
-                    <span className="pdp-related-name">{p.name}</span>
-                    <span className="pdp-related-subtitle">{p.subtitle}</span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </section>
-        </div>
+        <section className="promises" aria-label="What we promise">
+          <div className="wrap"><TrustBadges /></div>
+        </section>
+
+        <section className="section rest" aria-labelledby="rest-heading">
+          <div className="wrap">
+            <div className="head"><h2 id="rest-heading">Explore our other products</h2></div>
+            <ProductStrip except={slug} />
+          </div>
+        </section>
       </main>
       <Footer onOpenPolicy={onOpenPolicy} />
       <MobileNav />

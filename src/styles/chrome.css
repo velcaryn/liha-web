@@ -1,0 +1,170 @@
+/* Hallmark · redesign: full · copy: verbatim · one stamp for the site, in src/index.css */
+/* The frame around every page: season strip, header, menu, share button,
+   footer, policy dialog, route loader. The phone dock keeps its own rules in
+   MobileNav.jsx, where scripts/check-fixed-nav.mjs reads them. */
+
+/* ---- Season strip ---- */
+.strip { background: var(--color-kumkum); }
+.strip__link { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1.25rem; min-height: 2.75rem; padding-block: 0.4375rem; font-size: var(--text-sm); line-height: 1.35; text-align: center; text-decoration: none; }
+.strip__text { font-weight: 600; text-wrap: balance; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+/* Paper, not gold or rose: at this size both are under 4.5:1 on kumkum. */
+.strip__count b { font-weight: 600; }
+
+/* ---- Header ---- */
+.bar { position: sticky; top: 0; z-index: var(--z-header); background: var(--color-leaf); }
+.bar__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: var(--header); }
+.brand { display: inline-flex; align-items: center; gap: 0.6875rem; min-height: 3rem; text-decoration: none; }
+.brand__seal { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.brand__text { display: grid; }
+.brand__name { font: 700 1.375rem/1.1 var(--font-display); white-space: nowrap; }
+.brand__line { font-size: 0.8125rem; line-height: 1.25; color: var(--color-on-dark-2); white-space: nowrap; }
+
+.bar__links { display: none; }
+.bar__links a { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.bar__actions { display: flex; align-items: center; gap: var(--space-2xs); }
+.bar__phone { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-width: 3rem; min-height: 3rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.bar__phone span,
+.bar__order { display: none; }
+.bar__menu { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: inherit; touch-action: manipulation; }
+.bar__menu:active { background: var(--color-leaf-deep); }
+
+@media (max-width: 359px) {
+  .bar__in { gap: 0.25rem; }
+  .bar__actions { gap: 0; }
+}
+@media (min-width: 900px) {
+  .bar__order { display: inline-flex; min-height: 2.875rem; padding-inline: 1.125rem; font-size: 1rem; }
+  .bar__actions { gap: var(--space-md); }
+}
+/* The links need 1000px. From there to 1100px they fit only without the phone
+   link, which is also in the footer and the order section. */
+@media (min-width: 1000px) {
+  .bar__links { display: flex; gap: clamp(1rem, 1.9vw, 1.75rem); }
+  .bar__in > .bar__actions > .bar__menu { display: none; }
+}
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .bar__links { gap: 1rem; }
+  .bar__phone { display: none; }
+}
+@media (min-width: 1240px) {
+  .bar__phone span { display: inline; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .bar__links a:hover,
+  .bar__phone:hover { color: var(--color-turmeric); }
+  .bar__menu:hover { background: var(--color-leaf-deep); }
+}
+
+/* ---- Menu (phones) ---- */
+.menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-leaf); }
+.menu[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.menu::backdrop { background: var(--color-leaf); }
+.menu__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); padding-inline: var(--gutter); background: var(--color-leaf); }
+.menu__body { display: grid; align-content: start; gap: var(--space-xl); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-md) var(--gutter) calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px)); }
+.menu__title { margin-bottom: var(--space-xs); font: 600 1rem/1.3 var(--font-body); letter-spacing: 0; color: var(--color-on-dark-2); }
+.menu a { text-decoration: none; touch-action: manipulation; }
+.menu__products a { display: flex; align-items: center; gap: var(--space-md); padding-block: 0.375rem; }
+.menu__name { display: block; font: 700 1.375rem/1.15 var(--font-display); }
+.menu__tamil { display: block; font-size: var(--text-sm); line-height: 1.4; color: var(--color-on-dark-2); }
+.menu__list a { display: flex; align-items: center; min-height: 3rem; font-size: var(--text-lg); }
+.menu a:active { color: var(--color-turmeric); }
+
+/* A green tile would vanish into the green menu. */
+.menu .tone-green { --tone: var(--color-leaf-mid); }
+.thumb { display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; overflow: hidden; background: var(--tone); }
+.thumb img { width: 88%; height: auto; }
+
+/* ---- Share ---- */
+.share-btn { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-micro) var(--ease-out); }
+.share-btn:active { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .share-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+}
+/* Fixed, and placed from the button's own position in script: this button
+   sits inside tiles that clip their overflow. */
+.share-toast { position: fixed; z-index: var(--z-toast); padding: 0.5rem 0.875rem; border-radius: var(--radius-control); background: var(--color-ink); color: var(--color-on-dark); font: 600 var(--text-sm)/1.3 var(--font-body); white-space: nowrap; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); pointer-events: none; }
+@starting-style { .share-toast { opacity: 0; transform: translateY(-4px); } }
+
+/* ---- Photos that reserve their box ---- */
+.photo--fill { position: absolute; inset: 0; }
+.photo__img { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
+.photo__img.is-loaded { opacity: 1; }
+
+/* ---- Floating order button (desktop, home page) ----
+   Sized and placed to sit in the page's side margin, so it never covers
+   anything, and shown only once the opening screen, which has its own order
+   button, has scrolled away. */
+.float-order { display: none; }
+@media (min-width: 900px) {
+  .float-order { position: fixed; right: max((var(--gutter) - 3.25rem) / 2, min(1.5rem, (100vw - 82rem) / 2 - 4.25rem)); bottom: 1.5rem; z-index: var(--z-dock); display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-turmeric); color: var(--color-ink); box-shadow: 0 4px 14px var(--color-scrim); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+  .float-order:active { transform: scale(0.95); }
+  .float-order.is-away { opacity: 0; visibility: hidden; transform: translateY(8px); }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .float-order:hover:not(.is-away) { transform: translateY(-3px); }
+}
+
+/* ---- Footer ---- */
+.foot { background: var(--color-soil); padding-block: clamp(3.5rem, 2.6rem + 3.6vw, 6rem) 2rem; }
+.foot__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--space-lg); }
+.foot__brand { grid-column: 1 / -1; display: grid; align-content: start; gap: var(--space-lg); justify-items: start; }
+.foot__brand p { max-width: 26rem; font-size: var(--text-lg); line-height: 1.45; }
+.foot__title { margin-bottom: var(--space-xs); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: 0; }
+.foot li a,
+.foot li button { display: inline-flex; align-items: center; gap: 0.625rem; min-width: 3rem; min-height: 3rem; padding: 0.375rem 0; line-height: 1.35; border: 0; background: none; color: var(--color-on-dark-2); text-align: left; text-decoration: none; touch-action: manipulation; }
+.foot li a:active,
+.foot li button:active { color: var(--color-turmeric); }
+.foot__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); margin-top: clamp(3rem, 2rem + 3vw, 5rem); font-size: var(--text-sm); color: var(--color-on-dark-2); }
+.foot__credit { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.5rem; min-height: 2.75rem; text-decoration: none; }
+.foot__credit span { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--color-on-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .foot li a:hover,
+  .foot li button:hover { color: var(--color-on-dark); text-decoration: underline; text-underline-offset: 0.25em; }
+  .foot__credit:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+}
+@media (max-width: 599px) { .foot__grid > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 359px) {
+  .foot__grid { column-gap: var(--space-md); }
+  .foot li a,
+  .foot li button { font-size: 0.9375rem; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .foot__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  /* Clear the dock, or the last line sits behind it. */
+  .foot { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 900px) {
+  .foot__grid { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
+  .foot__brand { grid-column: auto; }
+  .foot__end { justify-content: space-between; }
+}
+
+/* ---- Policy dialog ---- */
+.policy { width: min(100%, 42rem); max-width: none; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; background: var(--color-paper); color: var(--color-ink); }
+.policy::backdrop { background: var(--color-scrim); }
+.policy__sheet { display: flex; flex-direction: column; max-height: 88dvh; }
+.policy__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: 1rem 1rem 1rem 1.5rem; background: var(--color-leaf-pale); }
+.policy__top h2 { font-size: 1.75rem; line-height: 1.1; }
+.policy__close { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; }
+.policy__close:active { background: var(--color-turmeric); }
+.policy__body { overflow-y: auto; padding: 1.5rem; }
+.policy__body h3 { margin: 1.5rem 0 0.375rem; font: 600 var(--text-md)/1.4 var(--font-body); }
+.policy__body h3:first-child { margin-top: 0; }
+.policy__body p + p { margin-top: 0.75rem; }
+.policy__body ul { display: grid; gap: 0.5rem; padding-left: 1.125rem; list-style: square; }
+.policy__foot { display: flex; justify-content: flex-end; padding: 0.875rem 1.5rem calc(0.875rem + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 639px) { .policy__foot .btn { width: 100%; } }
+@media (min-width: 640px) { .policy { margin: auto; } }
+@media (hover: hover) and (pointer: fine) { .policy__close:hover { background: var(--color-turmeric); } }
+
+/* ---- Route loader ---- */
+.route-loader { position: fixed; inset: 0; z-index: var(--z-toast); display: grid; place-items: center; align-content: center; gap: var(--space-md); background: var(--color-leaf); color: var(--color-on-dark); opacity: 0; visibility: hidden; transition: opacity var(--dur-short) var(--ease-out); }
+.route-loader.is-active { opacity: 1; visibility: visible; }
+.route-loader-mark { border-radius: 50%; }
+.route-loader-text { min-height: 1.5rem; font-weight: 600; }
+
+.fault { display: grid; justify-items: start; gap: var(--space-md); }
+
+@media print {
+  .strip, .bar, .mobile-nav, .float-order, .route-loader { display: none; }
+}

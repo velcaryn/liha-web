@@ -17,29 +17,10 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '200px',
-          padding: '2rem',
-          textAlign: 'center',
-          background: 'var(--bg-container-low)',
-          borderRadius: 'var(--radius-lg)',
-          margin: '1rem'
-        }}>
-          <h3 style={{ color: 'var(--primary)', marginBottom: '0.5rem', fontFamily: 'var(--font-serif)' }}>
-            Something went wrong
-          </h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1rem' }}>
-            Please refresh the page to try again.
-          </p>
-          <button
-            onClick={() => window.location.reload()}
-            className="btn btn-outline"
-            style={{ fontSize: '0.85rem', padding: '0.6rem 1.2rem', minHeight: '40px' }}
-          >
+        <div className="wrap section fault" role="alert">
+          <h2>Something went wrong</h2>
+          <p>Please refresh the page to try again.</p>
+          <button type="button" onClick={() => window.location.reload()} className="btn btn--line">
             Refresh Page
           </button>
         </div>

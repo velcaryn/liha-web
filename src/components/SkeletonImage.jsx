@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 /**
- * An <img> that shows a shimmering placeholder until the file decodes.
+ * An <img> that holds its place with flat colour until the file decodes.
  *
  * On a slow Indian mobile connection the product photos are the slowest thing
  * on the page, and an unstyled empty box reads as broken. The placeholder
@@ -29,13 +29,15 @@ export default function SkeletonImage({
   const ref = useRef(null);
 
   // An image restored from cache can finish before React attaches onLoad.
-  useEffect(() => {
+  // Before paint, so a picture already on screen from the prebuilt HTML does
+  // not fade out and in again when React takes over.
+  useLayoutEffect(() => {
     if (ref.current?.complete && ref.current.naturalWidth > 0) setLoaded(true);
   }, []);
 
   return (
     <span
-      className={`skeleton-wrap${fill ? ' skeleton-wrap--fill' : ''}${loaded ? '' : ' skeleton'}`}
+      className={`photo${fill ? ' photo--fill' : ''}`}
       style={fill ? undefined : { aspectRatio: `${width} / ${height}` }}
     >
       <img
@@ -44,7 +46,7 @@ export default function SkeletonImage({
         alt={alt}
         width={width}
         height={height}
-        className={`${className} img-skeleton ${loaded ? 'is-loaded' : 'is-loading'}`}
+        className={`${className} photo__img${loaded ? ' is-loaded' : ''}`.trim()}
         style={objectPosition ? { objectPosition } : undefined}
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
