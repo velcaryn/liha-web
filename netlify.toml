@@ -85,6 +85,14 @@
   status = 301
   force = true
 
+# The home page's old share picture, replaced on 2026-12-24. Links shared
+# before then may still ask for it.
+[[redirects]]
+  from = "/images/og-preview.jpg"
+  to = "/images/og/home.jpg"
+  status = 301
+  force = true
+
 # Unknown paths get a real 404, not the home page with a 200.
 #
 # The previous catch-all served index.html at status 200 for ANY path, so

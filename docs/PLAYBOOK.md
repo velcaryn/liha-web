@@ -393,9 +393,11 @@ one obvious route home.
 
 ## 8. Performance
 
-Liha ships **116KB of gzipped JS**, most of it GSAP across 3 components, for
-a page that is fundamentally text and images. On a mid-range Android phone on
-3G in a Tamil Nadu town - the actual audience - that is a slow first paint.
+Until December 2026 Liha shipped **141KB of gzipped JS**, a good part of it
+GSAP across 3 components, for a page that is fundamentally text and images. On
+a mid-range Android phone on 3G in a Tamil Nadu town - the actual audience -
+that is a slow first paint. The redesign dropped GSAP for plain CSS and ships
+94KB.
 
 For the next build:
 
