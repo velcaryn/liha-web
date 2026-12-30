@@ -93,6 +93,27 @@
   status = 301
   force = true
 
+# Athirasam and Munthiri Kothu left the catalogue on 2026-12-30, and the
+# sweets article with them. Their pages were indexed and shared, so anyone who
+# still has a link lands on the home page instead of a 404.
+[[redirects]]
+  from = "/athirasam/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/munthiri-kothu/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/diwali-sweets-karupatti/*"
+  to = "/"
+  status = 301
+  force = true
+
 # Unknown paths get a real 404, not the home page with a 200.
 #
 # The previous catch-all served index.html at status 200 for ANY path, so

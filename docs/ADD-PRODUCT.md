@@ -69,9 +69,24 @@ if the name does not fill its tile. `bleed: 'left'` is for a photo whose
 subject runs off its left side: it hangs from that corner of the tile, with
 the name underneath, so the cut edge is never seen.
 
-**The home page grid.** An odd number of products fills it, because the
-heading takes the first two places on a wide screen. With an even number,
-check the last row.
+**In a combo or a row of tiles.** `pieces` names a second cut-out for a
+product with a cropped photo, used wherever tiles stand side by side. `short`
+is a shorter text for the home page card, where all cards share one height;
+the product page always shows the full `desc`.
+
+**The home page grid.** It is laid out for five products: five across on a
+wide screen, one plus four on a tablet, one plus two pairs on a phone. If the
+number changes, change the column counts in "The shelf" in
+`src/styles/home.css` and check that the last row is full.
+
+**Combos.** They are listed in `combos` in the same file, each with the slugs
+of its products. The first is the gift hamper, shown large. The others are
+pairs, drawn from the products' own cut-outs, so a new pair needs no picture.
+Keep three pairs, or the row on a wide screen has a hole. The order form picks
+the combos up by itself: five products and four combos fill its grid of nine.
+The hamper picture is made by `scripts/cutouts/group.py`; run it again when a
+product in the hamper changes. When a product leaves, take its slug out of
+every combo, or the page will not build.
 
 ## 3. Add the long-form page copy
 

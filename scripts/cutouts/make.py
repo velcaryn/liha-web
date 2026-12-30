@@ -32,7 +32,6 @@ WIDTHS = {900: 80, 560: 80, 240: 78}  # longest side: WebP quality
 # chroma: also keep anything this colourful, for small loose pieces the outline misses.
 # heal: boxes (left, top, right, bottom) in the photo to paint over from their edges.
 SPECIAL = {
-    'diwali-collage': {'chroma': 0.17},
     'karupatti': {'heal': [(195, 490, 213, 508)]},  # a square of purple noise in the file itself
 }
 

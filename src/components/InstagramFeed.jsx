@@ -26,9 +26,9 @@ const INSTA_PHOTOS = [
     caption: 'Unbleached, chemical-free dark Karupatti straight from the earthen moulds',
   },
   {
-    src: '/images/instagram/insta-4-diwali-sweets.webp',
-    alt: 'Handcrafted Tamil festive sweets Athirasam and Munthiri Kothu served for year-end celebrations',
-    caption: 'Year-End Festive Sweets: pure traditional jaggery Athirasam & Kanyakumari Munthiri Kothu',
+    src: '/images/chukku-karupatti-coffee.webp',
+    alt: 'Glass mugs of black Chukku Karupatti coffee and milk Karupatti coffee on a wooden tray',
+    caption: 'Chukku Karupatti coffee on a cool morning, black in front and with milk behind',
   },
 ];
 
@@ -60,7 +60,7 @@ export default function InstagramFeed() {
           <div className="head">
             <h2>Fresh from Our Groves &amp; Kitchen</h2>
             <p>
-              Follow <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@{INSTAGRAM_HANDLE}</a> on Instagram for live firewood boils, dawn palm harvests, and festive preparations.
+              Follow <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@{INSTAGRAM_HANDLE}</a> on Instagram for live firewood boils, dawn palm harvests, and fresh batches.
             </p>
           </div>
 

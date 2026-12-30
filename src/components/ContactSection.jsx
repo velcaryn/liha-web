@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
-import { brand, contact, phoneHref, waDefault, waLink, products } from '../config/site';
+import { brand, contact, phoneHref, waDefault, waLink, products, combos, comboLine } from '../config/site';
 import { Phone } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import InstagramIcon from './InstagramIcon';
 import { Cutout } from './NameTile';
+import { Duo } from './Combos';
 
 // A short badge tag per product, shown in the order dropdown. Keyed by
 // slug so it stays attached to the right product when the list is derived
 // from config/site.js below, rather than duplicating the whole catalogue.
 const ORDER_BADGES = {
-  athirasam: 'Festive Special',
-  'munthiri-kothu': 'Kanyakumari Special',
   karupatti: 'Best Seller',
   'panam-karkandu': 'Natural Crystal',
   'chukku-karupatti': 'Winter Favorite',
@@ -26,32 +25,26 @@ const PRODUCT_OPTIONS = [
     id: p.slug,
     label: p.name,
     tamil: p.tamil,
+    lang: 'ta',
     full: `${p.name} (${p.subtitle}) - ${p.tamil}`,
     badge: ORDER_BADGES[p.slug] || '',
     tone: p.tone,
     bleed: p.bleed,
-    cutout: p.slug,
+    cutout: p.pieces || p.slug,
     img: p.img,
   })),
-  {
-    id: 'festive-combo',
-    label: 'Year-End Festive Sweets Combo',
-    tamil: 'பண்டிகை இனிப்புகள் தொகுப்பு',
-    full: 'Year-End Festive Combo: Athirasam & Munthiri Kothu Handcrafted with Pure Jaggery',
-    badge: 'Christmas & NYE Deal',
-    tone: 'kumkum',
-    cutout: 'diwali-collage',
-    img: '/images/diwali-collage.webp',
-  },
-  {
-    id: 'sampler',
-    label: 'Assorted Sampler Pack',
-    tamil: 'அனைத்தும் அடங்கிய தொகுப்பு',
-    full: 'Assorted Palm Sampler Pack (All Varieties)',
-    badge: 'All Varieties',
-    tone: 'leaf',
-    img: '/images/carousel/carousel-3-product-range-flatlay.webp',
-  },
+  // The pairs, then the hamper: five products and four combos fill the grid.
+  ...[...combos.slice(1), combos[0]].map((c) => ({
+    id: c.id,
+    label: c.name,
+    tamil: c.tamil || c.badge,
+    lang: c.tamil ? 'ta' : undefined,
+    full: `${c.name} (${comboLine(c)})`,
+    badge: c.tamil ? c.badge : comboLine(c),
+    tone: c.tone,
+    cutout: c.cutout,
+    pair: c.cutout ? null : c,
+  })),
 ];
 
 const QTY_OPTIONS = [
@@ -81,8 +74,8 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="section order on-dark">
-      <div className="wrap order__grid">
-        <div className="order__side">
+      <div className="wrap">
+        <div className="order__top">
           <div className="head">
             <h2>Order Fresh Palm Jaggery</h2>
             <p>We ship authentic Karupatti securely across India. Choose items below to order via WhatsApp.</p>
@@ -112,7 +105,7 @@ export default function ContactSection() {
         <form className="slip" aria-labelledby="slip-title" onSubmit={(e) => { e.preventDefault(); window.open(waLink(message), '_blank', 'noopener'); }}>
           <h3 id="slip-title">Quick Order</h3>
 
-          <fieldset>
+          <fieldset className="slip__what">
             <legend>Select Item</legend>
             <div className="picks">
               {PRODUCT_OPTIONS.map((item) => (
@@ -124,12 +117,16 @@ export default function ContactSection() {
                     checked={productId === item.id}
                     onChange={() => setProductId(item.id)}
                   />
-                  <span className={`pick__photo tone-${item.tone}${item.bleed ? ` pick__photo--${item.bleed}` : ''}`}>
-                    <Cutout slug={item.cutout} fallback={item.img} alt="" sizes="140px" />
-                  </span>
+                  {item.pair ? (
+                    <Duo combo={item.pair} sizes="80px" />
+                  ) : (
+                    <span className={`pick__photo tone-${item.tone}${item.bleed ? ` pick__photo--${item.bleed}` : ''}`}>
+                      <Cutout slug={item.cutout} fallback={item.img} alt="" sizes="160px" />
+                    </span>
+                  )}
                   <span className="pick__text">
                     <b>{item.label}</b>
-                    <span lang="ta">{item.tamil}</span>
+                    <span lang={item.lang}>{item.tamil}</span>
                     <small>{item.badge}</small>
                   </span>
                 </label>
@@ -137,48 +134,50 @@ export default function ContactSection() {
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend>Quantity</legend>
-            <div className="sizes">
-              {QTY_OPTIONS.map((opt) => (
-                <label key={opt.id} className="size">
-                  <input
-                    type="radio"
-                    name="quantity"
-                    value={opt.id}
-                    checked={qtyId === opt.id}
-                    onChange={() => setQtyId(opt.id)}
-                  />
-                  <span>
-                    <b>{opt.label}</b>
-                    {opt.desc}
-                    <small>{opt.tag}</small>
-                  </span>
-                </label>
-              ))}
+          <div className="slip__how">
+            <fieldset>
+              <legend>Quantity</legend>
+              <div className="sizes">
+                {QTY_OPTIONS.map((opt) => (
+                  <label key={opt.id} className="size">
+                    <input
+                      type="radio"
+                      name="quantity"
+                      value={opt.id}
+                      checked={qtyId === opt.id}
+                      onChange={() => setQtyId(opt.id)}
+                    />
+                    <span>
+                      <b>{opt.label}</b>
+                      {opt.desc}
+                      <small>{opt.tag}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="slip__city">
+              <label htmlFor="order-city">Delivery City (Optional)</label>
+              <input
+                id="order-city"
+                name="city"
+                type="text"
+                autoComplete="address-level2"
+                placeholder="e.g. Chennai, Coimbatore, Bangalore"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
             </div>
-          </fieldset>
 
-          <div className="slip__city">
-            <label htmlFor="order-city">Delivery City (Optional)</label>
-            <input
-              id="order-city"
-              name="city"
-              type="text"
-              autoComplete="address-level2"
-              placeholder="e.g. Chennai, Coimbatore, Bangalore"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
-          </div>
-
-          <div className="slip__send">
-            <p className="slip__message"><b>Your message</b>{message}</p>
-            <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn--order">
-              <WhatsAppIcon />
-              <span>Send WhatsApp Order</span>
-            </a>
-            <p className="slip__note">Direct WhatsApp Checkout, straight from the source.</p>
+            <div className="slip__send">
+              <p className="slip__message"><b>Your message</b>{message}</p>
+              <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn--order">
+                <WhatsAppIcon />
+                <span>Send WhatsApp Order</span>
+              </a>
+              <p className="slip__note">Direct WhatsApp Checkout, straight from the source.</p>
+            </div>
           </div>
         </form>
       </div>

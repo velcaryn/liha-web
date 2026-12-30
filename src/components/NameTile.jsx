@@ -46,18 +46,23 @@ export function Cutout({ slug, fallback, alt, sizes, className, eager = false })
   );
 }
 
-export default function NameTile({ p, href, sizes, className = '', eager = false }) {
+/** `small` is for tiles in a row: names of two words are set a little smaller,
+ *  and a cropped photo gives way to its `pieces` cut-out, so every tile of the
+ *  row has its name on top and its product on the same floor. */
+export default function NameTile({ p, href, sizes, className = '', eager = false, small = false }) {
   const Tag = href ? 'a' : 'div';
+  const pieces = small && p.pieces;
+  const side = pieces ? 'pieces' : p.bleed;
   return (
     <Tag
       href={href}
-      className={`tile tone-${p.tone || 'leaf'}${p.bleed ? ` tile--${p.bleed}` : ''} ${className}`.trim()}
+      className={`tile tone-${p.tone || 'leaf'}${side ? ` tile--${side}` : ''}${small ? ' tile--small' : ''} ${className}`.trim()}
       style={{ '--em': wordEm(p) }}
     >
       <span className="tile__name" lang="ta" aria-hidden="true">
         {p.tamil.split(' ').map((word) => <span key={word}>{word}</span>)}
       </span>
-      <Cutout slug={p.slug} fallback={p.img} alt={`${p.name} (${p.tamil})`} sizes={sizes} className="tile__img" eager={eager} />
+      <Cutout slug={pieces || p.slug} fallback={p.img} alt={`${p.name} (${p.tamil})`} sizes={sizes} className="tile__img" eager={eager} />
     </Tag>
   );
 }

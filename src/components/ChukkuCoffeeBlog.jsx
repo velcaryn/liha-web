@@ -9,7 +9,7 @@ import NameTile from './NameTile';
 import ProductStrip from './ProductStrip';
 import SkeletonImage from './SkeletonImage';
 import ShareButton from './ShareButton';
-import DiwaliBanner from './DiwaliBanner';
+import SeasonStrip from './SeasonStrip';
 
 const BLOG_FAQS = [
   {
@@ -185,7 +185,7 @@ export default function ChukkuCoffeeBlog({ onOpenPolicy }) {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
-      <DiwaliBanner />
+      <SeasonStrip />
       <Navbar />
       <main id="main">
         <header className="story-top story-top--coffee on-dark">
@@ -359,9 +359,9 @@ export default function ChukkuCoffeeBlog({ onOpenPolicy }) {
         <section className="story-order on-dark" aria-labelledby="story-order-title">
           <div className="wrap story-order__grid">
             <div>
-              <h2 id="story-order-title">Stock Your Winter &amp; New Year Pantry Direct from Source</h2>
+              <h2 id="story-order-title">Stock Your Winter Pantry Direct from Source</h2>
               <p>
-                Order fresh winter Chukku Karupatti along with pure wood-fired Karupatti or <span className="nobr">year-end</span> festive sweets. Packed hygienically and dispatched across India in 24 to 48 hours.
+                Order fresh winter Chukku Karupatti on its own, or with pure wood-fired Karupatti as our Kaapi Combo. Packed hygienically and dispatched across India in 24 to 48 hours.
               </p>
             </div>
             <div className="story-order__do">
@@ -377,7 +377,7 @@ export default function ChukkuCoffeeBlog({ onOpenPolicy }) {
         <section className="section rest" aria-labelledby="pair-heading">
           <div className="wrap">
             <div className="head">
-              <h2 id="pair-heading">Pair Your Winter Brew with Pure Palm &amp; Festive Offerings</h2>
+              <h2 id="pair-heading">Pair Your Winter Brew with Our Pure Palm Offerings</h2>
               <p>Customers ordering Chukku Karupatti for December mornings also add these handcrafted essentials from our kitchen:</p>
             </div>
             <ProductStrip except="chukku-karupatti" order />

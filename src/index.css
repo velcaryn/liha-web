@@ -36,6 +36,7 @@
   --color-kumkum-deep: #8c163b;
   --color-rose: #f3b8c2;
   --color-rose-wash: #fdedf0;
+  --color-turmeric-wash: #fdf1cd;
   /* jaggery */
   --color-ink: #2b150b;
   --color-ink-2: #654738;
@@ -69,8 +70,8 @@
   --space-xl: 2rem;
   --space-2xl: 3rem;
   --space-3xl: 4rem;
-  --space-head: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); /* from a section's heading to its content */
-  --section: clamp(4.5rem, 2.9rem + 6.4vw, 9rem);
+  --space-head: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem); /* from a section's heading to its content */
+  --section: clamp(3.25rem, 2.5rem + 2.9vw, 5.5rem);
   --gutter: max(clamp(1rem, 4.4vw, 4rem), env(safe-area-inset-left, 0px));
   --measure: 34rem; /* about 75 letters of body text */
 
@@ -146,7 +147,14 @@ p, li, dd { text-wrap: pretty; }
 /* A jump lands with the section's colour flush under the header. */
 section[id] { scroll-margin-top: -1rem; }
 .section > .wrap > .head { margin-bottom: var(--space-head); }
+/* A heading and its line of text share the width on wide screens, so the
+   right half of the page is never left bare beside a heading. */
 .head { max-width: 46rem; }
+@media (min-width: 900px) {
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: var(--space-2xl); max-width: none; }
+  .head > :only-child { grid-column: 1 / -1; }
+  .head > p:not(:first-child) { margin-top: 0; padding-bottom: 0.375rem; }
+}
 .head p { margin-top: var(--space-md); max-width: var(--measure); font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); }
 .on-dark { color: var(--color-on-dark); }
 .on-dark .head p { color: inherit; }
@@ -159,12 +167,13 @@ section[id] { scroll-margin-top: -1rem; }
 .skip:focus-visible { top: var(--space-md); }
 
 /* ---- Product colours ----
-   One class sets the ground, the Tamil name on it and the text on it. */
-.tone-turmeric { --tone: var(--color-turmeric); --tone-name: var(--color-leaf); --tone-ink: var(--color-ink); }
-.tone-leaf { --tone: var(--color-leaf-pale); --tone-name: var(--color-leaf-mid); --tone-ink: var(--color-ink); }
-.tone-rose { --tone: var(--color-rose); --tone-name: var(--color-kumkum); --tone-ink: var(--color-ink); }
-.tone-kumkum { --tone: var(--color-kumkum); --tone-name: var(--color-rose); --tone-ink: var(--color-on-dark); }
-.tone-green { --tone: var(--color-leaf); --tone-name: var(--color-turmeric); --tone-ink: var(--color-on-dark); }
+   One class sets the ground, the Tamil name on it, the text on it, and the
+   pale ground for reading beside it. */
+.tone-turmeric { --tone: var(--color-turmeric); --tone-name: var(--color-leaf); --tone-ink: var(--color-ink); --tone-wash: var(--color-turmeric-wash); }
+.tone-leaf { --tone: var(--color-leaf-pale); --tone-name: var(--color-leaf-mid); --tone-ink: var(--color-ink); --tone-wash: var(--color-leaf-wash); }
+.tone-rose { --tone: var(--color-rose); --tone-name: var(--color-kumkum); --tone-ink: var(--color-ink); --tone-wash: var(--color-rose-wash); }
+.tone-kumkum { --tone: var(--color-kumkum); --tone-name: var(--color-rose); --tone-ink: var(--color-on-dark); --tone-wash: var(--color-turmeric-wash); }
+.tone-green { --tone: var(--color-leaf); --tone-name: var(--color-turmeric); --tone-ink: var(--color-on-dark); --tone-wash: var(--color-leaf-wash); }
 
 /* ---- Buttons ----
    .btn--order is the one filled button on the site. Everything else is a line
@@ -232,6 +241,11 @@ section[id] { scroll-margin-top: -1rem; }
    underneath, still behind the product. */
 .tile--left .tile__img { order: 0; width: 96cqi; margin: 0; }
 .tile--left .tile__name { order: 1; margin: -5cqi 0 3cqi; }
+/* Tiles standing in a row: a name of two words is set a little smaller, so
+   it fits the same height as a name of one. */
+.tile--small .tile__name:has(span + span) { margin-bottom: 0; font-size: calc(74cqi / var(--em)); }
+.tile--small .tile__name:has(span + span) + .tile__img { width: 82cqi; }
+.tile--small.tile--pieces .tile__name + .tile__img { width: 94cqi; margin: 0 auto 9cqi 0; }
 
 /* ---- Photographs ---- */
 .photo { position: relative; display: block; overflow: hidden; background: var(--color-leaf-pale); }

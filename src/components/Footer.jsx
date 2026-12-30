@@ -27,7 +27,7 @@ export default function Footer({ onOpenPolicy }) {
             <h2 id="foot-nav" className="foot__title">Navigation</h2>
             <ul>
               <li><a href="/#products">Pure Palm Offerings</a></li>
-              <li><a href="/#festive-sweets">Festive &amp; Heritage Sweets</a></li>
+              <li><a href="/#combos">Combos &amp; Gift Hamper</a></li>
               <li><a href="/chukku-karupatti-coffee/">Winter Chukku Coffee Blog</a></li>
               <li><a href="/#benefits">Health Benefits</a></li>
               <li><a href="/#heritage">Artisanal Process</a></li>

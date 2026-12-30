@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
-import { products, productPages, brand, contact, season, waLink } from '../config/site';
-import useSeason from '../hooks/useSeason';
+import { products, productPages, combos, comboLine, brand, contact, waLink } from '../config/site';
 import WhatsAppIcon from './WhatsAppIcon';
 import ShareButton from './ShareButton';
 import NameTile from './NameTile';
@@ -10,7 +9,7 @@ import Crumbs from './Crumbs';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import MobileNav from './MobileNav';
-import DiwaliBanner from './DiwaliBanner';
+import SeasonStrip from './SeasonStrip';
 
 /**
  * A single product's own page, served at /karupatti/, /panam-karkandu/ and
@@ -30,7 +29,6 @@ import DiwaliBanner from './DiwaliBanner';
 export default function ProductPage({ slug, onOpenPolicy }) {
   const product = products.find((p) => p.slug === slug);
   const page = productPages[slug];
-  const { phase } = useSeason();
 
   // Per-route head tags. Without a distinct title, description and canonical
   // per URL, these pages compete with the home page instead of ranking on
@@ -156,7 +154,7 @@ export default function ProductPage({ slug, onOpenPolicy }) {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
-      <DiwaliBanner />
+      <SeasonStrip />
       <Navbar />
       <main id="main">
         <div className={`pdp tone-${product.tone}`}>
@@ -188,12 +186,17 @@ export default function ProductPage({ slug, onOpenPolicy }) {
               {product.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
 
-            {product.category === 'festive' && phase === 'before' && (
-              <div className="pdp__aside">
-                <h2>{season.batchTitle}</h2>
-                <p><strong>{season.batchLead}</strong> {season.batchRest}</p>
-              </div>
-            )}
+            <div className="pdp__aside pdp__combos">
+              <h2>Also in these combos</h2>
+              <ul>
+                {combos.filter((c) => c.items.includes(slug)).map((c) => (
+                  <li key={c.id}>
+                    <a href={`/#${c.id}`}>{c.name}</a>
+                    <span>{c.items.length > 2 ? c.badge : comboLine(c)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {product.recipeBlog && (
               <div className="pdp__aside">

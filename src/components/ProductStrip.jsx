@@ -10,7 +10,7 @@ export default function ProductStrip({ except, order = false }) {
         const href = `/${p.slug}/`;
         return (
           <li key={p.slug}>
-            <NameTile p={p} href={href} sizes="(min-width: 1000px) 220px, (min-width: 620px) 33vw, 50vw" />
+            <NameTile small p={p} href={href} sizes="(min-width: 1000px) 220px, (min-width: 620px) 33vw, 50vw" />
             <div className="others__text">
               <h3><a href={href}>{p.name}</a></h3>
               <p>{p.subtitle}</p>

@@ -15,7 +15,7 @@
  * The fix is not to relax those tags, it is to generate a real 1200x630
  * JPEG per page. Each card is the page's own opening tile at poster size:
  * the Tamil name across the full width, the product in front of it, on the
- * product's own colour. The two articles and the home page get one too.
+ * product's own colour. The article and the home page get one too.
  * Drawn in the same headless Chrome already installed for
  * scripts/prerender.mjs. No new dependency, nothing new to install on
  * Netlify.
@@ -94,15 +94,6 @@ const allCards = [
     line: brand.name,
     photo: '/images/chukku-karupatti-coffee.webp',
   },
-  {
-    slug: 'diwali-sweets-karupatti',
-    tone: 'kumkum',
-    tamil: 'பாரம்பரிய இனிப்புகள்',
-    name: 'Festive & Heritage Sweets',
-    subtitle: 'Athirasam & Kanyakumari Munthiri Kothu with Pure Jaggery',
-    line: brand.name,
-    cut: 'diwali-collage',
-  },
 ];
 
 mkdirSync(OUT_DIR, { recursive: true });
@@ -160,7 +151,7 @@ function cardHTML(p) {
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: ${ground}; color: ${ink}; font: 600 30px/1.3 'Mukta Malar'; }
   .name { position: absolute; top: ${p.photo ? 56 : 30}px; left: 60px; font: 700 100px/1.16 'Anek Tamil'; color: ${name}; white-space: nowrap; transform-origin: 0 0; }
-  .cut { position: absolute; right: 44px; bottom: 26px; max-width: 600px; max-height: ${p.cut === 'diwali-collage' ? 490 : 412}px; }
+  .cut { position: absolute; right: 44px; bottom: 26px; max-width: 600px; max-height: 412px; }
   /* A photo whose subject runs off its left side is mirrored, so the cut side
      meets the edge of the card. The mask leaves out the prop in its corner and
      fades the prop's shadow, which a straight cut would show as a line. */

@@ -18,10 +18,12 @@ import NotFound from './components/NotFound';
 import ProductPage from './components/ProductPage';
 import RouteLoader from './components/RouteLoader';
 import FloatOrder from './components/FloatOrder';
-import DiwaliBanner from './components/DiwaliBanner';
-import FestiveSweets from './components/FestiveSweets';
-import DiwaliBlog from './components/DiwaliBlog';
+import SeasonStrip from './components/SeasonStrip';
+import Combos from './components/Combos';
 import ChukkuCoffeeBlog from './components/ChukkuCoffeeBlog';
+
+// Sections that were renamed. Old links to them are still out there.
+const MOVED = { 'festive-sweets': 'combos' };
 
 export default function App() {
   const [activePolicy, setActivePolicy] = useState(null);
@@ -33,16 +35,16 @@ export default function App() {
   const normalised = path.replace(/\/+$/, '') || '/';
   const isHome = normalised === '/' || normalised === '/index.html';
   const productSlug = products.find((p) => `/${p.slug}` === normalised)?.slug;
-  const isDiwaliBlog = normalised === '/diwali-sweets-karupatti';
   const isCoffeeBlog = normalised === '/chukku-karupatti-coffee';
-  const isNotFound = !isHome && !productSlug && !isDiwaliBlog && !isCoffeeBlog;
+  const isNotFound = !isHome && !productSlug && !isCoffeeBlog;
 
   // Smooth & deterministic direct hash navigation (e.g. https://lihashop.in/#faq)
   useEffect(() => {
     const scrollToTarget = (hash) => {
       const targetHash = hash || window.location.hash;
       if (!targetHash) return;
-      const targetId = targetHash.replace(/^#/, '');
+      const name = targetHash.replace(/^#/, '');
+      const targetId = MOVED[name] || name;
       if (!targetId) return;
 
       const element = document.getElementById(targetId);
@@ -87,16 +89,6 @@ export default function App() {
     );
   }
 
-  if (isDiwaliBlog) {
-    return (
-      <ErrorBoundary>
-        <DiwaliBlog onOpenPolicy={(key) => setActivePolicy(key)} />
-        <PolicyModal policyKey={activePolicy} onClose={() => setActivePolicy(null)} />
-        <RouteLoader />
-      </ErrorBoundary>
-    );
-  }
-
   if (isCoffeeBlog) {
     return (
       <ErrorBoundary>
@@ -116,13 +108,13 @@ export default function App() {
       <div className="app-shell">
         {/* First in the page, so it is the first thing Tab reaches. */}
         <a href="#main" className="skip">Skip to content</a>
-        <DiwaliBanner />
+        <SeasonStrip />
         <Navbar />
 
         <main id="main">
           <Hero />
           <Products />
-          <FestiveSweets />
+          <Combos />
           <StatsStrip />
           <HeritageStory />
           <CarouselGallery />

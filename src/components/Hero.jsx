@@ -25,7 +25,7 @@ export default function Hero() {
           <p className="hero__tamil" lang="ta">{copy.heroTamil}</p>
           <div className="hero__actions">
             <a
-              href={waLink(`Hi ${brand.shortName} team, I would like to order from the Year-End Sale (Karupatti & Festive Sweets)`)}
+              href={waLink(`Hi ${brand.shortName} team, I would like to order Karupatti`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--order"
@@ -33,7 +33,7 @@ export default function Hero() {
               <WhatsAppIcon />
               <span>Order on WhatsApp Now</span>
             </a>
-            <a href="#festive-sweets" className="btn btn--line">Explore Festive Sweets</a>
+            <a href="#combos" className="btn btn--line">See Combos &amp; Hamper</a>
           </div>
           <p className="hero__desc">{copy.heroDesc}</p>
         </div>

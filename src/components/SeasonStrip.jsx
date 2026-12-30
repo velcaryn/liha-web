@@ -10,12 +10,12 @@ import useSeason, { shortCount } from '../hooks/useSeason';
  * Dates and wording come from `season` in config/site.js, and the strip
  * removes itself once the season is over.
  */
-export default function DiwaliBanner() {
+export default function SeasonStrip() {
   const now = useSeason();
   if (now.phase === 'over') return null;
 
   const arrived = now.phase === 'arrived';
-  const seasonalOrderMsg = `Hi ${brand.name} team, ${arrived ? '' : 'I saw the Year-End Sale! '}I would like to order Karupatti, Chukku Karupatti, and Festive Sweets.`;
+  const seasonalOrderMsg = `Hi ${brand.name} team, ${arrived ? '' : 'I saw the Year-End Sale! '}I would like to order Karupatti and a combo.`;
 
   return (
     <aside className="strip on-dark" aria-label="Year-End Sale Announcement">

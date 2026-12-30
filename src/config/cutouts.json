@@ -1,23 +1,15 @@
 {
-  "athirasam": [
-    756,
-    493
-  ],
   "chukku-karupatti": [
     750,
     580
-  ],
-  "diwali-collage": [
-    868,
-    849
   ],
   "karupatti": [
     822,
     550
   ],
-  "munthiri-kothu": [
-    669,
-    616
+  "palm-hamper": [
+    900,
+    518
   ],
   "panam-karkandu": [
     803,
@@ -30,5 +22,9 @@
   "vattu-karupatti": [
     888,
     724
+  ],
+  "vattu-pieces": [
+    888,
+    399
   ]
 }

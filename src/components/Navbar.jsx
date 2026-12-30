@@ -41,7 +41,7 @@ export default function Navbar() {
 
           <nav className="bar__links" aria-label="Main">
             <a href={sec('#products')}>Products</a>
-            <a href={sec('#festive-sweets')}>Festive Sweets</a>
+            <a href={sec('#combos')}>Combos</a>
             <a href="/chukku-karupatti-coffee/">Winter Blog</a>
             <a href={sec('#benefits')}>Benefits</a>
             <a href={sec('#faq')}>FAQs</a>
@@ -98,11 +98,10 @@ export default function Navbar() {
           </nav>
 
           <nav aria-labelledby="menu-stories">
-            <h2 id="menu-stories" className="menu__title">Stories, Sweets &amp; Health</h2>
+            <h2 id="menu-stories" className="menu__title">Combos, Stories &amp; Health</h2>
             <ul className="menu__list">
+              <li><a href={sec('#combos')} onClick={closeMenu}>Combos &amp; Gift Hamper</a></li>
               <li><a href="/chukku-karupatti-coffee/" onClick={closeMenu}>Winter Chukku Coffee Recipe</a></li>
-              <li><a href={sec('#festive-sweets')} onClick={closeMenu}>Festive &amp; Heritage Sweets</a></li>
-              <li><a href="/diwali-sweets-karupatti/" onClick={closeMenu}>Heritage Sweets Story</a></li>
               <li><a href={sec('#benefits')} onClick={closeMenu}>Nutritional Benefits</a></li>
               <li><a href={sec('#faq')} onClick={closeMenu}>Frequently Asked Questions</a></li>
             </ul>

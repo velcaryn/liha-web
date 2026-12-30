@@ -1,9 +1,8 @@
 /* Hallmark · redesign: full · copy: verbatim · one stamp for the site, in src/index.css */
-/* The two articles, and the page-not-found screen. */
+/* The article, and the page-not-found screen. */
 
 /* ---- Opening ---- */
 .story-top { overflow: hidden; }
-.story-top--festive { background: var(--color-kumkum); }
 .story-top--coffee { background: var(--color-soil); }
 .story-top__grid { position: relative; display: grid; gap: var(--space-xl); padding-block: 0.75rem 0; }
 .story-top__grid > .share-btn-wrap { position: absolute; top: 0.625rem; right: -0.875rem; }
@@ -12,18 +11,13 @@
 .story-top h1 { margin-top: var(--space-sm); font-size: clamp(2.125rem, 1.4rem + 2.5vw, 3.5rem); line-height: 1.06; }
 .story-top__lead { margin-top: var(--space-lg); max-width: 36rem; font-size: var(--text-lg); line-height: 1.5; }
 .story-top__meta { margin-top: var(--space-md); font-weight: 600; color: var(--color-turmeric); }
-/* Gold is too faint at this size on kumkum. */
-.story-top--festive .story-top__meta { color: var(--color-on-dark); }
-.story-top__cutout { padding-bottom: var(--space-2xl); }
-.story-top__cutout img { width: 100%; max-width: 34rem; margin-inline: auto; }
 .story-top__photo { margin-inline: calc(-1 * var(--gutter)); }
 .story-top__photo .photo { width: 100%; }
 .story-top__photo figcaption { padding: 0.875rem var(--gutter) 1.75rem; font-size: var(--text-sm); line-height: 1.45; color: var(--color-on-dark-2); }
 @media (min-width: 900px) {
   .story-top__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
   .story-top__text { align-self: center; padding-block: 2.5rem 3.5rem; }
-  .story-top__cutout { padding-block: 3rem; }
-  .story-top__photo { align-self: end; margin: 2.5rem 0 0; }
+    .story-top__photo { align-self: end; margin: 2.5rem 0 0; }
   .story-top__photo figcaption { padding: 0.75rem 0 1.25rem; }
   .story-top__photo .photo { max-height: 40rem; }
   .story-top__photo .photo__img { height: 100%; object-fit: cover; object-position: 50% 60%; }
